@@ -1,0 +1,1409 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2761
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww19000\viewh13340\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="th">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>Type your Dog - \uc0\u3588 \u3640 \u3603 \u3648 \u3611 \u3655 \u3609 \u3626 \u3640 \u3609 \u3633 \u3586 \u3614 \u3633 \u3609 \u3608 \u3640 \u3660 \u3652 \u3627 \u3609 \u3651 \u3609 \u3588 \u3623 \u3634 \u3617 \u3626 \u3633 \u3617 \u3614 \u3633 \u3609 \u3608 \u3660 </title>\
+    <!-- Tailwind CSS -->\
+    <script src="https://cdn.tailwindcss.com"></script>\
+    <!-- FontAwesome Icons -->\
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">\
+    <!-- Google Fonts: Mali & Prompt -->\
+    <link rel="preconnect" href="https://fonts.googleapis.com">\
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\
+    <link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,300;0,500;0,700;1,400&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">\
+    <!-- Canvas Confetti Library -->\
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>\
+\
+    <script>\
+        tailwind.config = \{\
+            theme: \{\
+                extend: \{\
+                    colors: \{\
+                        pastelBg: '#FFFDF7',\
+                        pastelYellow: \{\
+                            light: '#FEF9C3',\
+                            DEFAULT: '#FDE047',\
+                            dark: '#EAB308'\
+                        \},\
+                        pastelBlue: \{\
+                            light: '#E0F2FE',\
+                            DEFAULT: '#7DD3FC',\
+                            dark: '#0284C7'\
+                        \},\
+                        pastelBrown: \{\
+                            light: '#F3E8DC',\
+                            DEFAULT: '#C08A3E',\
+                            dark: '#78350F'\
+                        \},\
+                        pastelPink: '#FCE7F3'\
+                    \},\
+                    fontFamily: \{\
+                        mali: ['Mali', 'cursive', 'sans-serif'],\
+                        prompt: ['Prompt', 'sans-serif']\
+                    \}\
+                \}\
+            \}\
+        \}\
+    </script>\
+\
+    <style>\
+        body \{\
+            font-family: 'Mali', 'Prompt', cursive, sans-serif;\
+            background-color: #FFFDF7;\
+            background-image: radial-gradient(#FDE047 0.75px, transparent 0.75px), radial-gradient(#7DD3FC 0.75px, #FFFDF7 0.75px);\
+            background-size: 30px 30px;\
+            background-position: 0 0, 15px 15px;\
+            color: #78350F;\
+            overflow-x: hidden;\
+        \}\
+\
+        /* Floating background flower effect */\
+        .flower-float \{\
+            animation: float 6s ease-in-out infinite;\
+        \}\
+        .flower-float-delay \{\
+            animation: float 7s ease-in-out 2s infinite;\
+        \}\
+\
+        @keyframes float \{\
+            0%, 100% \{ transform: translateY(0px) rotate(0deg); \}\
+            50% \{ transform: translateY(-12px) rotate(8deg); \}\
+        \}\
+\
+        /* Walking Dog Animation for Loader */\
+        .dog-walk-container \{\
+            position: relative;\
+            width: 120px;\
+            height: 100px;\
+        \}\
+\
+        @keyframes dogBob \{\
+            0%, 100% \{ transform: translateY(0); \}\
+            50% \{ transform: translateY(-8px); \}\
+        \}\
+\
+        @keyframes tailWag \{\
+            0%, 100% \{ transform: rotate(0deg); \}\
+            50% \{ transform: rotate(25deg); \}\
+        \}\
+\
+        @keyframes legBounce \{\
+            0%, 100% \{ transform: rotate(-15deg); \}\
+            50% \{ transform: rotate(15deg); \}\
+        \}\
+\
+        .anim-bob \{ animation: dogBob 0.6s infinite ease-in-out; \}\
+        .anim-tail \{ animation: tailWag 0.3s infinite ease-in-out; transform-origin: bottom left; \}\
+        .anim-leg-1 \{ animation: legBounce 0.5s infinite ease-in-out; transform-origin: top center; \}\
+        .anim-leg-2 \{ animation: legBounce 0.5s infinite ease-in-out 0.25s; transform-origin: top center; \}\
+\
+        /* Card active and selection effects */\
+        .select-card \{\
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);\
+        \}\
+        .select-card:hover \{\
+            transform: translateY(-4px) scale(1.01);\
+        \}\
+        .select-card.selected \{\
+            border-color: #EAB308;\
+            background-color: #FEF9C3;\
+            box-shadow: 0 10px 25px -5px rgba(234, 179, 8, 0.3);\
+        \}\
+\
+        /* Custom Scrollbar */\
+        ::-webkit-scrollbar \{\
+            width: 8px;\
+        \}\
+        ::-webkit-scrollbar-track \{\
+            background: #FFFDF7;\
+        \}\
+        ::-webkit-scrollbar-thumb \{\
+            background: #FDE047;\
+            border-radius: 10px;\
+        \}\
+    </style>\
+</head>\
+<body class="min-h-screen flex flex-col justify-between items-center p-3 sm:p-6 relative">\
+\
+    <!-- Background Decor Flowers -->\
+    <div class="fixed top-6 left-6 text-yellow-300 opacity-60 text-4xl pointer-events-none flower-float z-0">\
+        <i class="fa-solid fa-flower"></i>\
+    </div>\
+    <div class="fixed bottom-10 right-8 text-sky-300 opacity-60 text-5xl pointer-events-none flower-float-delay z-0">\
+        <i class="fa-solid fa-spa"></i>\
+    </div>\
+    <div class="fixed top-1/3 right-5 text-amber-200 opacity-50 text-3xl pointer-events-none flower-float z-0">\
+        <i class="fa-solid fa-paw"></i>\
+    </div>\
+    <div class="fixed bottom-1/4 left-8 text-yellow-200 opacity-50 text-3xl pointer-events-none flower-float-delay z-0">\
+        <i class="fa-solid fa-heart"></i>\
+    </div>\
+\
+    <!-- Main Container Card -->\
+    <main class="w-full max-w-2xl bg-white/90 backdrop-blur-md rounded-3xl border-4 border-yellow-200 shadow-xl p-5 sm:p-8 my-auto relative z-10 transition-all duration-500">\
+\
+        <!-- PAGE 1: USER INFO -->\
+        <section id="page-1" class="space-y-6 block">\
+            <div class="text-center space-y-2">\
+                <span class="inline-block bg-yellow-100 text-pastelBrown-dark text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full border border-yellow-300 shadow-sm">\
+                    \uc0\u55356 \u57144  \u3649 \u3610 \u3610 \u3607 \u3604 \u3626 \u3629 \u3610 \u3607 \u3634 \u3618 \u3609 \u3636 \u3626 \u3633 \u3618 \u3588 \u3623 \u3634 \u3617 \u3619 \u3633 \u3585  \u55357 \u56382 \
+                </span>\
+                <h1 class="text-3xl sm:text-4xl font-bold text-pastelBrown-dark tracking-wide">\
+                    Type your Dog\
+                </h1>\
+                <p class="text-xs sm:text-base text-stone-600 font-prompt">\
+                    \uc0\u3588 \u3640 \u3603 \u3648 \u3611 \u3655 \u3609 \u3626 \u3640 \u3609 \u3633 \u3586 \u3614 \u3633 \u3609 \u3608 \u3640 \u3660 \u3652 \u3627 \u3609 \u3651 \u3609 \u3588 \u3623 \u3634 \u3617 \u3626 \u3633 \u3617 \u3614 \u3633 \u3609 \u3608 \u3660 ? \u3617 \u3634 \u3588 \u3657 \u3609 \u3627 \u3634 \u3588 \u3635 \u3605 \u3629 \u3610 \u3626 \u3640 \u3604 \u3609 \u3656 \u3634 \u3619 \u3633 \u3585 \u3585 \u3633 \u3609 \u3648 \u3621 \u3618 !\
+                </p>\
+            </div>\
+\
+            <div class="flex justify-center my-2">\
+                <div class="relative group cursor-pointer transition transform hover:scale-105 active:scale-95">\
+                    <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-tr from-sky-100 via-amber-50 to-yellow-100 border-4 border-dashed border-yellow-300 flex items-center justify-center p-3 shadow-md relative overflow-hidden">\
+                        <!-- Hand-drawn Doodle Style Cute Blue Bear Hood Puppy (Reference Style) -->\
+                        <svg viewBox="0 0 100 100" class="w-full h-full transform transition group-hover:rotate-6">\
+                            <!-- Background Accent Glow Circle -->\
+                            <circle cx="50" cy="50" r="45" fill="#FFFBF5"/>\
+                            \
+                            <!-- Soft Blue Bear Hood (Outer shape with thick hand-drawn stroke) -->\
+                            <!-- Bear Ear Left -->\
+                            <circle cx="26" cy="27" r="10" fill="#A8BCCB" stroke="#332A29" stroke-width="3.2" stroke-linecap="round"/>\
+                            <circle cx="26" cy="27" r="5" fill="#889CB0" stroke="#332A29" stroke-width="2"/>\
+                            <!-- Bear Ear Right -->\
+                            <circle cx="74" cy="27" r="10" fill="#A8BCCB" stroke="#332A29" stroke-width="3.2" stroke-linecap="round"/>\
+                            <circle cx="74" cy="27" r="5" fill="#889CB0" stroke="#332A29" stroke-width="2"/>\
+\
+                            <!-- Main Hood Frame -->\
+                            <path d="M 23 48 C 20 28, 35 18, 50 18 C 65 18, 80 28, 77 48 C 79 66, 68 76, 50 76 C 32 76, 21 66, 23 48 Z" fill="#A8BCCB" stroke="#332A29" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>\
+\
+                            <!-- Inner Hood Face Cutout -->\
+                            <path d="M 33 48 C 31 34, 40 28, 50 28 C 60 28, 69 34, 67 48 C 69 60, 61 67, 50 67 C 39 67, 31 60, 33 48 Z" fill="#FFFFFF" stroke="#332A29" stroke-width="3" stroke-linecap="round"/>\
+\
+                            <!-- Hood Chin Tie -->\
+                            <path d="M 46 67 C 48 70, 52 70, 54 67" stroke="#332A29" stroke-width="2.5" stroke-linecap="round" fill="none"/>\
+\
+                            <!-- Fluffy Puppy Face Features -->\
+                            <!-- Eyes (Cute hand-drawn dots with little shine) -->\
+                            <circle cx="42" cy="46" r="3" fill="#332A29"/>\
+                            <circle cx="58" cy="46" r="3" fill="#332A29"/>\
+                            <circle cx="43" cy="45" r="1" fill="#FFFFFF"/>\
+                            <circle cx="59" cy="45" r="1" fill="#FFFFFF"/>\
+\
+                            <!-- Tiny Oval Nose -->\
+                            <ellipse cx="50" cy="51" rx="3.5" ry="2.5" fill="#332A29"/>\
+\
+                            <!-- Soft Rosy Cheeks -->\
+                            <ellipse cx="37" cy="53" rx="4" ry="2.5" fill="#FFAAA6" opacity="0.85"/>\
+                            <ellipse cx="63" cy="53" rx="4" ry="2.5" fill="#FFAAA6" opacity="0.85"/>\
+\
+                            <!-- Doodle Expression Lines / Wink Sparkles -->\
+                            <path d="M 17 22 L 18 18 L 22 21" stroke="#332A29" stroke-width="2.5" stroke-linecap="round" fill="none"/>\
+                            <circle cx="82" cy="52" r="2.5" fill="#FFC6C6"/>\
+                            <circle cx="16" cy="56" r="2" fill="#FFE8A3"/>\
+                        </svg>\
+                    </div>\
+                    <span class="absolute -bottom-1 -right-1 bg-gradient-to-r from-yellow-300 to-amber-300 text-pastelBrown-dark text-xs px-2.5 py-1 rounded-full border border-yellow-400 font-bold shadow-md animate-bounce">\
+                        \uc0\u55357 \u56382  \u3650 \u3630 \u3656 \u3591 \u3654  \u3609 \u3657 \u3634 !\
+                    </span>\
+                </div>\
+            </div>\
+\
+            <!-- Form -->\
+            <form id="user-form" class="space-y-4 font-prompt text-stone-700">\
+                <div>\
+                    <label class="block text-sm font-medium mb-1 text-pastelBrown-dark">\
+                        <i class="fa-solid fa-tag text-yellow-500 mr-1"></i> \uc0\u3594 \u3639 \u3656 \u3629 \u3648 \u3621 \u3656 \u3609 \u3586 \u3629 \u3591 \u3588 \u3640 \u3603 \
+                    </label>\
+                    <input type="text" id="input-name" required placeholder="\uc0\u3651 \u3626 \u3656 \u3594 \u3639 \u3656 \u3629 \u3648 \u3621 \u3656 \u3609 \u3609 \u3656 \u3634 \u3619 \u3633 \u3585 \u3654  \u3586 \u3629 \u3591 \u3588 \u3640 \u3603 ..."\
+                        class="w-full px-4 py-3 rounded-2xl border-2 border-yellow-200 focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-100 transition text-stone-800 bg-amber-50/30">\
+                </div>\
+\
+                <div>\
+                    <label class="block text-sm font-medium mb-1 text-pastelBrown-dark">\
+                        <i class="fa-solid fa-cake-candles text-sky-400 mr-1"></i> \uc0\u3629 \u3634 \u3618 \u3640  (\u3611 \u3637 )\
+                    </label>\
+                    <input type="number" id="input-age" min="1" max="100" required placeholder="\uc0\u3648 \u3594 \u3656 \u3609  22"\
+                        class="w-full px-4 py-3 rounded-2xl border-2 border-sky-200 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-100 transition text-stone-800 bg-sky-50/20">\
+                </div>\
+\
+                <div>\
+                    <label class="block text-sm font-medium mb-1 text-pastelBrown-dark">\
+                        <i class="fa-solid fa-heart text-pink-400 mr-1"></i> \uc0\u3626 \u3606 \u3634 \u3609 \u3632 \u3588 \u3623 \u3634 \u3617 \u3626 \u3633 \u3617 \u3614 \u3633 \u3609 \u3608 \u3660 \u3605 \u3629 \u3609 \u3609 \u3637 \u3657 \
+                    </label>\
+                    <select id="input-status" required\
+                        class="w-full px-4 py-3 rounded-2xl border-2 border-amber-200 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-100 transition text-stone-800 bg-amber-50/30">\
+                        <option value="" disabled selected>\uc0\u3648 \u3621 \u3639 \u3629 \u3585 \u3626 \u3606 \u3634 \u3609 \u3632 \u3588 \u3623 \u3634 \u3617 \u3626 \u3633 \u3617 \u3614 \u3633 \u3609 \u3608 \u3660 ...</option>\
+                        <option value="\uc0\u3617 \u3637 \u3649 \u3615 \u3609 \u3649 \u3621 \u3657 \u3623 ">\u3617 \u3637 \u3627 \u3623 \u3634 \u3609 \u3651 \u3592 \u3649 \u3621 \u3657 \u3623  \u55357 \u56470  (\u3617 \u3637 \u3649 \u3615 \u3609 \u3649 \u3621 \u3657 \u3623 )</option>\
+                        <option value="\uc0\u3650 \u3626 \u3604 \u3626 \u3609 \u3636 \u3607 ">\u3650 \u3626 \u3604 \u3605 \u3633 \u3623 \u3648 \u3607 \u3656 \u3634 \u3610 \u3657 \u3634 \u3609  \u55357 \u56374  (\u3650 \u3626 \u3604 \u3626 \u3609 \u3636 \u3607 )</option>\
+                        <option value="\uc0\u3626 \u3606 \u3634 \u3609 \u3632 \u3652 \u3617 \u3656 \u3594 \u3633 \u3604 \u3648 \u3592 \u3609 ">\u3588 \u3609 \u3588 \u3640 \u3618 \u3654  \u3629 \u3618 \u3641 \u3656  \u55358 \u56619  (\u3626 \u3606 \u3634 \u3609 \u3632 \u3652 \u3617 \u3656 \u3594 \u3633 \u3604 \u3648 \u3592 \u3609 )</option>\
+                        <option value="\uc0\u3649 \u3629 \u3610 \u3594 \u3629 \u3610 ">\u3649 \u3629 \u3610 \u3594 \u3629 \u3610 \u3651 \u3588 \u3619 \u3610 \u3634 \u3591 \u3588 \u3609 \u3629 \u3618 \u3641 \u3656  \u55356 \u57144  (\u3649 \u3629 \u3610 \u3594 \u3629 \u3610 )</option>\
+                    </select>\
+                </div>\
+\
+                <!-- Custom Modal Warning -->\
+                <div id="form-error" class="hidden text-red-500 text-xs text-center bg-red-50 p-2 rounded-xl border border-red-200">\
+                    <i class="fa-solid fa-triangle-exclamation mr-1"></i> \uc0\u3585 \u3619 \u3640 \u3603 \u3634 \u3585 \u3619 \u3629 \u3585 \u3586 \u3657 \u3629 \u3617 \u3641 \u3621 \u3651 \u3627 \u3657 \u3588 \u3619 \u3610 \u3606 \u3657 \u3623 \u3609 \u3585 \u3656 \u3629 \u3609 \u3648 \u3619 \u3636 \u3656 \u3617 \u3609 \u3632 \u3650 \u3630 \u3656 \u3591 !\
+                </div>\
+\
+                <button type="button" onclick="goToPage2()"\
+                    class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-yellow-300 via-amber-300 to-yellow-400 hover:from-yellow-400 hover:to-amber-400 text-pastelBrown-dark font-bold text-lg shadow-md hover:shadow-lg transition transform active:scale-98 flex items-center justify-center gap-2">\
+                    <span>\uc0\u3606 \u3633 \u3604 \u3652 \u3611 </span>\
+                    <i class="fa-solid fa-arrow-right text-sm"></i>\
+                </button>\
+            </form>\
+        </section>\
+\
+        <!-- PAGE 2: SELF PREDICTION -->\
+        <section id="page-2" class="space-y-6 hidden">\
+            <div class="text-center space-y-2">\
+                <span class="bg-sky-100 text-pastelBlue-dark text-xs px-3 py-1 rounded-full font-semibold border border-sky-300">\
+                    \uc0\u3586 \u3633 \u3657 \u3609 \u3605 \u3629 \u3609 \u3607 \u3637 \u3656  2 \u3592 \u3634 \u3585  5 \u55357 \u56382 \
+                </span>\
+                <h2 class="text-2xl sm:text-3xl font-bold text-pastelBrown-dark">\
+                    \uc0\u3621 \u3629 \u3591 \u3607 \u3634 \u3618 \u3651 \u3592 \u3605 \u3633 \u3623 \u3648 \u3629 \u3591 \u3604 \u3641 \u3627 \u3609 \u3656 \u3629 \u3618 !\
+                </h2>\
+                <p class="text-xs sm:text-sm text-stone-600 font-prompt">\
+                    \uc0\u3588 \u3640 \u3603  <span class="user-name-display font-bold text-amber-600"></span> \u3588 \u3636 \u3604 \u3623 \u3656 \u3634 \u3605 \u3633 \u3623 \u3648 \u3629 \u3591 \u3617 \u3637 \u3609 \u3636 \u3626 \u3633 \u3618 \u3651 \u3609 \u3588 \u3623 \u3634 \u3617 \u3619 \u3633 \u3585 \u3588 \u3621 \u3657 \u3634 \u3618  <br class="hidden sm:inline"><strong>\u3609 \u3657 \u3629 \u3591 \u3627 \u3617 \u3634 \u3626 \u3634 \u3618 \u3614 \u3633 \u3609 \u3608 \u3640 \u3660 \u3652 \u3627 \u3609 </strong> \u3617 \u3634 \u3585 \u3607 \u3637 \u3656 \u3626 \u3640 \u3604 ?\
+                </p>\
+            </div>\
+\
+            <!-- Dog Breed Guess Grid -->\
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-prompt" id="breed-prediction-grid">\
+                <!-- Cards dynamically populated in JS -->\
+            </div>\
+\
+            <!-- Prediction Validation Error Warning -->\
+            <div id="prediction-error" class="hidden text-red-500 text-xs text-center bg-red-50 p-2.5 rounded-xl border border-red-200 font-prompt animate-bounce">\
+                <i class="fa-solid fa-triangle-exclamation mr-1"></i> \uc0\u3585 \u3619 \u3640 \u3603 \u3634 \u3648 \u3621 \u3639 \u3629 \u3585 \u3607 \u3634 \u3618 \u3626 \u3634 \u3618 \u3614 \u3633 \u3609 \u3608 \u3640 \u3660 \u3626 \u3640 \u3609 \u3633 \u3586 \u3586 \u3629 \u3591 \u3588 \u3640 \u3603 \u3585 \u3656 \u3629 \u3609 \u3648 \u3619 \u3636 \u3656 \u3617 \u3649 \u3610 \u3610 \u3607 \u3604 \u3626 \u3629 \u3610 \u3609 \u3632 \u3650 \u3630 \u3656 \u3591 ! \u55357 \u56382 \
+            </div>\
+\
+            <div class="flex gap-3 pt-2">\
+                <button type="button" onclick="switchPage('page-2', 'page-1')"\
+                    class="w-1/3 py-3 px-4 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold transition">\
+                    \uc0\u3618 \u3657 \u3629 \u3609 \u3585 \u3621 \u3633 \u3610 \
+                </button>\
+                <button type="button" onclick="startQuiz()"\
+                    class="w-2/3 py-3 px-6 rounded-2xl bg-yellow-300 hover:bg-yellow-400 text-pastelBrown-dark font-bold shadow transition flex items-center justify-center gap-2">\
+                    <span>\uc0\u3652 \u3611 \u3607 \u3635 \u3649 \u3610 \u3610 \u3607 \u3604 \u3626 \u3629 \u3610  (15 \u3586 \u3657 \u3629 )</span>\
+                    <i class="fa-solid fa-paw"></i>\
+                </button>\
+            </div>\
+        </section>\
+\
+        <!-- PAGE 3: 15 QUIZ QUESTIONS -->\
+        <section id="page-3" class="space-y-6 hidden">\
+            <!-- Header & Progress -->\
+            <div class="space-y-2">\
+                <div class="flex justify-between items-center text-xs sm:text-sm font-bold text-pastelBrown-dark">\
+                    <span id="question-number">\uc0\u3588 \u3635 \u3606 \u3634 \u3617 \u3607 \u3637 \u3656  1 / 15</span>\
+                    <span id="quiz-percent">0%</span>\
+                </div>\
+                <div class="w-full h-3 bg-stone-100 rounded-full overflow-hidden border border-yellow-200 relative">\
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-yellow-300 to-amber-400 transition-all duration-300 w-0 rounded-full"></div>\
+                </div>\
+            </div>\
+\
+            <!-- Question Card -->\
+            <div class="bg-amber-50/40 rounded-2xl p-5 border-2 border-yellow-200 space-y-4">\
+                <div class="flex items-start gap-3">\
+                    <span class="bg-yellow-300 text-pastelBrown-dark rounded-xl w-8 h-8 flex items-center justify-center font-bold shrink-0 shadow-sm" id="q-badge">\
+                        1\
+                    </span>\
+                    <h3 class="text-lg sm:text-xl font-bold text-pastelBrown-dark leading-snug pt-0.5" id="question-text">\
+                        \uc0\u3648 \u3623 \u3621 \u3634 \u3649 \u3615 \u3609 \u3586 \u3629 \u3591 \u3588 \u3640 \u3603 \u3648 \u3627 \u3609 \u3639 \u3656 \u3629 \u3618 \u3621 \u3657 \u3634 \u3592 \u3634 \u3585 \u3591 \u3634 \u3609 \u3627 \u3619 \u3639 \u3629 \u3585 \u3634 \u3619 \u3648 \u3619 \u3637 \u3618 \u3609  \u3588 \u3640 \u3603 \u3617 \u3633 \u3585 \u3592 \u3632 \u3607 \u3635 \u3629 \u3618 \u3656 \u3634 \u3591 \u3652 \u3619 \u3648 \u3611 \u3655 \u3609 \u3626 \u3636 \u3656 \u3591 \u3649 \u3619 \u3585 ?\
+                    </h3>\
+                </div>\
+\
+                <!-- Options -->\
+                <div class="space-y-2.5 font-prompt" id="options-container">\
+                    <!-- Dynamic Options -->\
+                </div>\
+            </div>\
+\
+            <!-- Quiz Warning Validation Error -->\
+            <div id="quiz-error" class="hidden text-red-500 text-xs text-center bg-red-50 p-2.5 rounded-xl border border-red-200 font-prompt animate-bounce">\
+                <i class="fa-solid fa-triangle-exclamation mr-1"></i> \uc0\u3585 \u3619 \u3640 \u3603 \u3634 \u3648 \u3621 \u3639 \u3629 \u3585 \u3588 \u3635 \u3605 \u3629 \u3610 \u3626 \u3635 \u3627 \u3619 \u3633 \u3610 \u3586 \u3657 \u3629 \u3609 \u3637 \u3657 \u3585 \u3656 \u3629 \u3609 \u3652 \u3611 \u3605 \u3656 \u3629 \u3609 \u3632 \u3650 \u3630 \u3656 \u3591 ! \u55357 \u56382 \
+            </div>\
+\
+            <!-- Navigation buttons -->\
+            <div class="flex justify-between items-center pt-2 gap-3">\
+                <button id="btn-prev-q" type="button" onclick="prevQuestion()" disabled\
+                    class="px-4 py-2.5 rounded-xl bg-stone-100 text-stone-600 font-bold text-sm transition disabled:opacity-50 disabled:cursor-not-allowed hover:bg-stone-200">\
+                    <i class="fa-solid fa-chevron-left mr-1"></i> \uc0\u3586 \u3657 \u3629 \u3585 \u3656 \u3629 \u3609 \u3627 \u3609 \u3657 \u3634 \
+                </button>\
+                <button id="btn-next-q" type="button" onclick="nextQuestion()"\
+                    class="px-5 py-2.5 rounded-xl bg-yellow-300 text-pastelBrown-dark font-bold text-sm shadow transition hover:bg-yellow-400 flex items-center gap-1.5">\
+                    <span>\uc0\u3586 \u3657 \u3629 \u3606 \u3633 \u3604 \u3652 \u3611 </span>\
+                    <i class="fa-solid fa-chevron-right text-xs"></i>\
+                </button>\
+            </div>\
+        </section>\
+\
+        <!-- PAGE LOADING: CUTE WALKING DOG -->\
+        <section id="page-loading" class="space-y-6 hidden py-8 text-center">\
+            <div class="flex flex-col items-center justify-center space-y-4">\
+                <!-- Hand-Drawn Doodle Style Walking Dog -->\
+                <div class="dog-walk-container relative my-4">\
+                    <svg viewBox="0 0 120 100" class="w-full h-full overflow-visible">\
+                        <!-- Fluffy Tail -->\
+                        <path d="M 22 46 C 10 38, 8 20, 18 18 C 24 22, 22 34, 28 42" fill="#FFFFFF" stroke="#332A29" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="anim-tail"/>\
+                        \
+                        <!-- Fluffy Body -->\
+                        <path d="M 30 48 C 25 65, 35 78, 60 78 C 80 78, 85 62, 82 48 C 80 38, 65 38, 50 40 C 38 38, 32 42, 30 48 Z" fill="#FFFFFF" stroke="#332A29" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>\
+                        \
+                        <!-- Back Legs -->\
+                        <path d="M 36 74 C 34 85, 30 88, 38 88" stroke="#332A29" stroke-width="3.5" stroke-linecap="round" fill="none" class="anim-leg-2"/>\
+                        <path d="M 66 74 C 64 85, 60 88, 68 88" stroke="#332A29" stroke-width="3.5" stroke-linecap="round" fill="none" class="anim-leg-2"/>\
+                        \
+                        <!-- Front Legs -->\
+                        <path d="M 48 76 C 50 86, 46 90, 54 90" stroke="#332A29" stroke-width="3.8" stroke-linecap="round" fill="none" class="anim-leg-1"/>\
+                        <path d="M 78 74 C 80 84, 76 88, 84 88" stroke="#332A29" stroke-width="3.8" stroke-linecap="round" fill="none" class="anim-leg-1"/>\
+\
+                        <!-- Head with Earmuffs (Reference Style 4) -->\
+                        <g class="anim-bob">\
+                            <!-- Earmuffs band -->\
+                            <path d="M 72 20 C 78 12, 94 12, 100 20" fill="none" stroke="#332A29" stroke-width="3" stroke-linecap="round"/>\
+                            <circle cx="73" cy="25" r="7" fill="#B2C9AB" stroke="#332A29" stroke-width="2.8"/>\
+                            <circle cx="99" cy="25" r="7" fill="#B2C9AB" stroke="#332A29" stroke-width="2.8"/>\
+\
+                            <!-- White Fluffy Head -->\
+                            <circle cx="86" cy="36" r="18" fill="#FFFFFF" stroke="#332A29" stroke-width="3.2"/>\
+                            \
+                            <!-- Little Ears -->\
+                            <path d="M 74 24 C 70 16, 78 18, 79 24" fill="#FFFFFF" stroke="#332A29" stroke-width="2.5"/>\
+                            <path d="M 97 24 C 101 16, 93 18, 92 24" fill="#FFFFFF" stroke="#332A29" stroke-width="2.5"/>\
+\
+                            <!-- Cute Face -->\
+                            <circle cx="82" cy="34" r="2.5" fill="#332A29"/>\
+                            <circle cx="93" cy="34" r="2.5" fill="#332A29"/>\
+                            <ellipse cx="87.5" cy="38" rx="2.5" ry="1.8" fill="#332A29"/>\
+                            <circle cx="78" cy="40" r="3" fill="#FFAAA6" opacity="0.8"/>\
+                            <circle cx="97" cy="40" r="3" fill="#FFAAA6" opacity="0.8"/>\
+\
+                            <!-- Scarf around neck -->\
+                            <path d="M 73 48 C 76 43, 96 43, 99 48 C 96 53, 76 53, 73 48 Z" fill="#F6C1D0" stroke="#332A29" stroke-width="2.5" stroke-linejoin="round"/>\
+                            <path d="M 80 44 L 80 52" stroke="#FFFFFF" stroke-width="2"/>\
+                            <path d="M 88 44 L 88 52" stroke="#FFFFFF" stroke-width="2"/>\
+                        </g>\
+                    </svg>\
+                </div>\
+\
+                <h3 class="text-xl sm:text-2xl font-bold text-pastelBrown-dark tracking-wide">\
+                    \uc0\u3585 \u3635 \u3621 \u3633 \u3591 \u3611 \u3619 \u3632 \u3617 \u3623 \u3621 \u3612 \u3621 \u3626 \u3634 \u3618 \u3614 \u3633 \u3609 \u3608 \u3640 \u3660 \u3586 \u3629 \u3591 \u3588 \u3640 \u3603 ...\
+                </h3>\
+                <p id="loading-tip" class="text-sm text-stone-600 font-prompt italic max-w-sm">\
+                    "\uc0\u3585 \u3635 \u3621 \u3633 \u3591 \u3604 \u3617 \u3609 \u3636 \u3626 \u3633 \u3618 \u3649 \u3621 \u3632 \u3588 \u3635 \u3609 \u3623 \u3603 \u3588 \u3623 \u3634 \u3617 \u3609 \u3656 \u3634 \u3619 \u3633 \u3585 \u3651 \u3609 \u3605 \u3633 \u3623 \u3588 \u3640 \u3603 ..."\
+                </p>\
+\
+                <!-- Loading Bar -->\
+                <div class="w-48 h-2.5 bg-stone-100 rounded-full overflow-hidden border border-amber-200">\
+                    <div id="loader-progress" class="h-full bg-amber-400 w-0 transition-all duration-300"></div>\
+                </div>\
+            </div>\
+        </section>\
+\
+        <!-- PAGE 4: DETAILED RESULTS SUMMARY -->\
+        <section id="page-4" class="space-y-6 hidden">\
+            <!-- Header Result Badge -->\
+            <div class="text-center space-y-2">\
+                <span class="bg-emerald-100 text-emerald-800 text-xs px-3 py-1 rounded-full font-bold border border-emerald-300 inline-flex items-center gap-1">\
+                    <i class="fa-solid fa-circle-check"></i> \uc0\u3611 \u3619 \u3632 \u3617 \u3623 \u3621 \u3612 \u3621 \u3626 \u3635 \u3648 \u3619 \u3655 \u3592 \u3649 \u3621 \u3657 \u3623 !\
+                </span>\
+                <p class="text-xs text-stone-500 font-prompt">\
+                    \uc0\u3588 \u3640 \u3603  <span class="user-name-display font-bold text-amber-700"></span> (<span id="res-age"></span> \u3611 \u3637 , <span id="res-status"></span>)\
+                </p>\
+                <h2 class="text-2xl sm:text-4xl font-bold text-pastelBrown-dark" id="res-breed-title">\
+                    \uc0\u3588 \u3640 \u3603 \u3588 \u3639 \u3629  "\u3609 \u3657 \u3629 \u3591 \u3627 \u3617 \u3634 \u3650 \u3585 \u3621 \u3648 \u3604 \u3657 \u3609 " \u55358 \u56750 \
+                </h2>\
+                <!-- Soft & Cute Prediction Compare Badge -->\
+                <div id="prediction-compare-badge" class="inline-block text-xs font-prompt px-4 py-2 bg-pink-50 rounded-2xl border border-pink-200 text-pastelBrown-dark mt-1 shadow-sm">\
+                    <!-- Filled by JS dynamically with warm fluffy text -->\
+                </div>\
+            </div>\
+\
+            <!-- Main Result Dog Avatar Card -->\
+            <div class="bg-gradient-to-b from-yellow-50 to-amber-50 rounded-3xl p-5 border-2 border-yellow-200 text-center space-y-3 relative overflow-hidden">\
+                <div class="w-28 h-28 sm:w-36 sm:h-36 mx-auto rounded-full bg-white border-4 border-yellow-300 flex items-center justify-center p-2 shadow-md relative z-10" id="res-breed-icon">\
+                    <!-- Dynamic SVG inserted here -->\
+                </div>\
+                <p class="text-xs sm:text-sm font-prompt text-stone-600 italic px-4" id="res-breed-quote">\
+                    "\uc0\u3626 \u3634 \u3618 \u3648 \u3611 \u3618 \u3660 \u3651 \u3592 \u3604 \u3637  \u3619 \u3633 \u3585 \u3651 \u3588 \u3619 \u3619 \u3633 \u3585 \u3592 \u3619 \u3636 \u3591  \u3614 \u3619 \u3657 \u3629 \u3617 \u3648 \u3611 \u3655 \u3609 \u3648 \u3595 \u3615 \u3650 \u3595 \u3609 \u3629 \u3633 \u3609 \u3649 \u3626 \u3609 \u3629 \u3610 \u3629 \u3640 \u3656 \u3609 \u3651 \u3627 \u3657 \u3648 \u3608 \u3629 \u3648 \u3626 \u3617 \u3629 "\
+                </p>\
+            </div>\
+\
+            <!-- Structured Result Sections -->\
+            <div class="space-y-4 font-prompt text-sm text-stone-700">\
+                <!-- 1. Personality in Relationships -->\
+                <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-1.5">\
+                    <h4 class="font-bold text-sky-900 flex items-center gap-2 text-base">\
+                        <i class="fa-solid fa-heart text-sky-500"></i> \uc0\u3609 \u3636 \u3626 \u3633 \u3618 \u3651 \u3609 \u3588 \u3623 \u3634 \u3617 \u3626 \u3633 \u3617 \u3614 \u3633 \u3609 \u3608 \u3660 \u3586 \u3629 \u3591 \u3588 \u3640 \u3603 \
+                    </h4>\
+                    <p id="res-relationship-style" class="leading-relaxed text-stone-700">\
+                        --\
+                    </p>\
+                </div>\
+\
+                <!-- 2. Problem Behavior -->\
+                <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-1.5">\
+                    <h4 class="font-bold text-amber-900 flex items-center gap-2 text-base">\
+                        <i class="fa-solid fa-cloud-rain text-amber-500"></i> \uc0\u3648 \u3617 \u3639 \u3656 \u3629 \u3648 \u3585 \u3636 \u3604 \u3611 \u3633 \u3597 \u3627 \u3634 \u3651 \u3609 \u3588 \u3623 \u3634 \u3617 \u3626 \u3633 \u3617 \u3614 \u3633 \u3609 \u3608 \u3660 \
+                    </h4>\
+                    <p id="res-problem-handling" class="leading-relaxed text-stone-700">\
+                        --\
+                    </p>\
+                </div>\
+\
+                <!-- 3. Pros & Cons -->\
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">\
+                    <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1">\
+                        <h4 class="font-bold text-emerald-800 flex items-center gap-1.5 text-sm">\
+                            <i class="fa-solid fa-thumbs-up text-emerald-500"></i> \uc0\u3586 \u3657 \u3629 \u3604 \u3637 \u3648 \u3626 \u3609 \u3656 \u3627 \u3660 \u3586 \u3629 \u3591 \u3588 \u3640 \u3603 \
+                        </h4>\
+                        <p id="res-pros" class="text-xs leading-relaxed text-emerald-950">\
+                            --\
+                        </p>\
+                    </div>\
+                    <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-1">\
+                        <h4 class="font-bold text-rose-800 flex items-center gap-1.5 text-sm">\
+                            <i class="fa-solid fa-triangle-exclamation text-rose-400"></i> \uc0\u3592 \u3640 \u3604 \u3607 \u3637 \u3656 \u3605 \u3657 \u3629 \u3591 \u3619 \u3632 \u3623 \u3633 \u3591 \
+                        </h4>\
+                        <p id="res-cons" class="text-xs leading-relaxed text-rose-950">\
+                            --\
+                        </p>\
+                    </div>\
+                </div>\
+\
+                <!-- 5. Compatible Match (Dog & Cat Types) -->\
+                <div class="p-4 rounded-2xl bg-gradient-to-r from-purple-50 via-pink-50 to-amber-50 border border-purple-200 space-y-3 shadow-sm">\
+                    <h4 class="font-bold text-purple-900 flex items-center gap-2 text-base">\
+                        <i class="fa-solid fa-heart-circle-bolt text-pink-500"></i> \uc0\u3648 \u3609 \u3639 \u3657 \u3629 \u3588 \u3641 \u3656 \u3648 \u3588 \u3617 \u3637 \u3648 \u3586 \u3657 \u3634 \u3585 \u3633 \u3609 \u3652 \u3604 \u3657 \u3604 \u3637 \u3607 \u3637 \u3656 \u3626 \u3640 \u3604  \u55357 \u56470 \
+                    </h4>\
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm font-prompt">\
+                        <div class="bg-white/80 p-3 rounded-xl border border-purple-100 space-y-1">\
+                            <span class="font-bold text-amber-800 flex items-center gap-1.5">\
+                                <i class="fa-solid fa-dog text-amber-500"></i> \uc0\u3588 \u3641 \u3656 \u3649 \u3607 \u3657 \u3652 \u3607 \u3611 \u3660 \u3626 \u3640 \u3609 \u3633 \u3586 \
+                            </span>\
+                            <p id="res-compat-dog" class="text-stone-700 leading-relaxed text-xs sm:text-sm">--</p>\
+                        </div>\
+                        <div class="bg-white/80 p-3 rounded-xl border border-pink-100 space-y-1">\
+                            <span class="font-bold text-pink-800 flex items-center gap-1.5">\
+                                <i class="fa-solid fa-cat text-pink-500"></i> \uc0\u3588 \u3641 \u3656 \u3649 \u3607 \u3657 \u3652 \u3607 \u3611 \u3660 \u3609 \u3657 \u3629 \u3591 \u3649 \u3617 \u3623  \u55357 \u56369 \
+                            </span>\
+                            <p id="res-compat-cat" class="text-stone-700 leading-relaxed text-xs sm:text-sm">--</p>\
+                        </div>\
+                    </div>\
+                </div>\
+\
+                <!-- 4. Warm Tailored Summary -->\
+                <div class="p-4 rounded-2xl bg-gradient-to-r from-yellow-100 via-amber-100 to-sky-100 border border-yellow-300 text-center space-y-2 shadow-sm">\
+                    <h4 class="font-bold text-pastelBrown-dark flex items-center justify-center gap-1.5 text-base">\
+                        <i class="fa-solid fa-sun text-yellow-500"></i> \uc0\u3586 \u3657 \u3629 \u3588 \u3623 \u3634 \u3617 \u3629 \u3610 \u3629 \u3640 \u3656 \u3609 \u3606 \u3638 \u3591 \u3588 \u3640 \u3603 \
+                    </h4>\
+                    <p id="res-warm-summary" class="text-xs sm:text-sm text-stone-800 leading-relaxed italic font-mali">\
+                        --\
+                    </p>\
+                </div>\
+            </div>\
+\
+            <!-- Button to Final Thank You Page -->\
+            <button type="button" onclick="goToThankYouPage()"\
+                class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-yellow-300 to-amber-400 hover:from-yellow-400 hover:to-amber-500 text-pastelBrown-dark font-bold text-base shadow transition transform active:scale-98 flex items-center justify-center gap-2">\
+                <span>\uc0\u3652 \u3611 \u3627 \u3609 \u3657 \u3634 \u3586 \u3629 \u3610 \u3588 \u3640 \u3603  & \u3619 \u3633 \u3610 \u3588 \u3635 \u3629 \u3623 \u3618 \u3614 \u3619 \u3609 \u3656 \u3634 \u3619 \u3633 \u3585 \u3654 </span>\
+                <i class="fa-solid fa-gift"></i>\
+            </button>\
+        </section>\
+\
+        <!-- PAGE 5: THANK YOU & RANDOMIZED WARM QUOTE -->\
+        <section id="page-5" class="space-y-6 hidden text-center">\
+            <div class="space-y-3">\
+                <div class="inline-block p-4 rounded-full bg-yellow-100 border-2 border-yellow-300 text-yellow-600 text-4xl animate-bounce">\
+                    \uc0\u55356 \u57144 \
+                </div>\
+                <h2 class="text-3xl font-bold text-pastelBrown-dark">\
+                    \uc0\u3586 \u3629 \u3610 \u3588 \u3640 \u3603 \u3607 \u3637 \u3656 \u3649 \u3623 \u3632 \u3617 \u3634 \u3648 \u3621 \u3656 \u3609 \u3585 \u3633 \u3609 \u3609 \u3632 \u3650 \u3630 \u3656 \u3591 ! \u10024 \
+                </h2>\
+                <p class="text-xs sm:text-sm text-stone-600 font-prompt">\
+                    \uc0\u3627 \u3623 \u3633 \u3591 \u3623 \u3656 \u3634 \u3649 \u3610 \u3610 \u3607 \u3604 \u3626 \u3629 \u3610 \u3648 \u3621 \u3655 \u3585 \u3654  \u3609 \u3637 \u3657 \u3592 \u3632 \u3594 \u3656 \u3623 \u3618 \u3626 \u3619 \u3657 \u3634 \u3591 \u3619 \u3629 \u3618 \u3618 \u3636 \u3657 \u3617  \u3649 \u3621 \u3632 \u3607 \u3635 \u3651 \u3627 \u3657 \u3623 \u3633 \u3609 \u3586 \u3629 \u3591 \u3588 \u3640 \u3603 \u3626 \u3604 \u3651 \u3626 \u3586 \u3638 \u3657 \u3609 \u3609 \u3632 !\
+                </p>\
+            </div>\
+\
+            <!-- Randomized Cute Warm Message Box -->\
+            <div class="bg-gradient-to-b from-sky-50 to-amber-50 rounded-3xl p-6 border-2 border-sky-200 shadow-inner space-y-3 relative">\
+                <div class="text-xs font-bold text-sky-600 uppercase tracking-widest flex items-center justify-center gap-1 font-prompt">\
+                    <i class="fa-solid fa-heart text-pink-400"></i> \uc0\u3586 \u3657 \u3629 \u3588 \u3623 \u3634 \u3617 \u3626 \u3656 \u3591 \u3605 \u3656 \u3629 \u3588 \u3623 \u3634 \u3617 \u3619 \u3633 \u3585 \u3611 \u3619 \u3632 \u3592 \u3635 \u3623 \u3633 \u3609 \
+                </div>\
+                <blockquote id="random-warm-message" class="text-base sm:text-lg font-mali font-medium text-pastelBrown-dark leading-relaxed">\
+                    "\uc0\u3652 \u3617 \u3656 \u3623 \u3656 \u3634 \u3588 \u3640 \u3603 \u3592 \u3632 \u3648 \u3611 \u3655 \u3609 \u3626 \u3640 \u3609 \u3633 \u3586 \u3614 \u3633 \u3609 \u3608 \u3640 \u3660 \u3652 \u3627 \u3609  \u3588 \u3640 \u3603 \u3585 \u3655 \u3626 \u3617 \u3588 \u3623 \u3619 \u3652 \u3604 \u3657 \u3619 \u3633 \u3610 \u3585 \u3634 \u3619 \u3619 \u3633 \u3585 \u3649 \u3621 \u3632 \u3604 \u3641 \u3649 \u3621 \u3629 \u3618 \u3656 \u3634 \u3591 \u3604 \u3637 \u3607 \u3637 \u3656 \u3626 \u3640 \u3604 \u3651 \u3609 \u3650 \u3621 \u3585 \u3609 \u3632 !"\
+                </blockquote>\
+                <span class="block text-xs text-stone-400 font-prompt">\uc0\u55356 \u57144  (\u3626 \u3640 \u3656 \u3617 \u3586 \u3657 \u3629 \u3588 \u3623 \u3634 \u3617 \u3651 \u3627 \u3617 \u3656 \u3607 \u3640 \u3585 \u3588 \u3619 \u3633 \u3657 \u3591 \u3607 \u3637 \u3656 \u3588 \u3640 \u3603 \u3585 \u3621 \u3633 \u3610 \u3617 \u3634 \u3648 \u3621 \u3656 \u3609 ) \u55357 \u56374 </span>\
+            </div>\
+\
+            <!-- Action Buttons -->\
+            <div class="space-y-3 font-prompt">\
+                <button type="button" onclick="restartApp()"\
+                    class="w-full py-3.5 px-6 rounded-2xl bg-yellow-300 hover:bg-yellow-400 text-pastelBrown-dark font-bold shadow transition flex items-center justify-center gap-2">\
+                    <i class="fa-solid fa-rotate-right"></i>\
+                    <span>\uc0\u3648 \u3621 \u3656 \u3609 \u3651 \u3627 \u3617 \u3656 \u3629 \u3637 \u3585 \u3588 \u3619 \u3633 \u3657 \u3591 </span>\
+                </button>\
+            </div>\
+        </section>\
+\
+    </main>\
+\
+    <!-- Footer -->\
+    <footer class="w-full text-center py-4 text-xs text-stone-500 font-prompt relative z-10">\
+        <p>Created with \uc0\u55357 \u56475  & \u55356 \u57144  Type your Dog Quiz \'95 Pastel Flower & Dog Theme</p>\
+    </footer>\
+\
+    <script>\
+        // Global App State\
+        const state = \{\
+            userInfo: \{\
+                name: '',\
+                age: '',\
+                status: ''\
+            \},\
+            predictedBreed: '',\
+            currentQuestionIndex: 0,\
+            userAnswers: [], // Array of option index selected for each question\
+            scores: \{\
+                golden: 0,\
+                poodle: 0,\
+                corgi: 0,\
+                shiba: 0,\
+                husky: 0,\
+                chihuahua: 0,\
+                pug: 0,\
+                labrador: 0\
+            \},\
+            finalBreedKey: ''\
+        \};\
+\
+        // 15 Interactive Quiz Questions mapped to Dog Breeds\
+        const questions = [\
+            \{\
+                q: "1. \uc0\u3648 \u3623 \u3621 \u3634 \u3649 \u3615 \u3609 \u3586 \u3629 \u3591 \u3588 \u3640 \u3603 \u3648 \u3627 \u3609 \u3639 \u3656 \u3629 \u3618 \u3621 \u3657 \u3634 \u3585 \u3621 \u3633 \u3610 \u3617 \u3634 \u3592 \u3634 \u3585 \u3591 \u3634 \u3609 \u3627 \u3619 \u3639 \u3629 \u3585 \u3634 \u3619 \u3648 \u3619 \u3637 \u3618 \u3609  \u3588 \u3640 \u3603 \u3617 \u3633 \u3585 \u3592 \u3632 \u3607 \u3635 \u3629 \u3618 \u3656 \u3634 \u3591 \u3652 \u3619 \u3648 \u3611 \u3655 \u3609 \u3626 \u3636 \u3656 \u3591 \u3649 \u3619 \u3585 ?",\
+                options: [\
+                    \{ text: "\uc0\u3648 \u3586 \u3657 \u3634 \u3652 \u3611 \u3626 \u3623 \u3617 \u3585 \u3629 \u3604  \u3626 \u3623 \u3617 \u3610 \u3607 \u3648 \u3595 \u3615 \u3650 \u3595 \u3609  \u3649 \u3621 \u3632 \u3648 \u3605 \u3619 \u3637 \u3618 \u3617 \u3586 \u3629 \u3591 \u3629 \u3619 \u3656 \u3629 \u3618 \u3652 \u3623 \u3657 \u3651 \u3627 \u3657 \u3607 \u3634 \u3609 ", breed: "golden" \},\
+                    \{ text: "\uc0\u3594 \u3623 \u3609 \u3588 \u3640 \u3618 \u3629 \u3618 \u3656 \u3634 \u3591 \u3629 \u3656 \u3629 \u3609 \u3627 \u3623 \u3634 \u3609  \u3651 \u3626 \u3656 \u3651 \u3592  \u3606 \u3634 \u3617 \u3652 \u3606 \u3656 \u3588 \u3623 \u3634 \u3617 \u3619 \u3641 \u3657 \u3626 \u3638 \u3585 \u3648 \u3614 \u3639 \u3656 \u3629 \u3619 \u3632 \u3610 \u3634 \u3618 \u3588 \u3623 \u3634 \u3617 \u3648 \u3588 \u3619 \u3637 \u3618 \u3604 ", breed: "poodle" \},\
+                    \{ text: "\uc0\u3594 \u3623 \u3609 \u3607 \u3635 \u3585 \u3636 \u3592 \u3585 \u3619 \u3619 \u3617 \u3626 \u3609 \u3640 \u3585 \u3654  \u3627 \u3619 \u3639 \u3629 \u3648 \u3621 \u3656 \u3634 \u3648 \u3619 \u3639 \u3656 \u3629 \u3591 \u3605 \u3621 \u3585 \u3651 \u3627 \u3657 \u3619 \u3629 \u3618 \u3618 \u3636 \u3657 \u3617 \u3585 \u3621 \u3633 \u3610 \u3588 \u3639 \u3609 \u3617 \u3634 ", breed: "corgi" \},\
+                    \{ text: "\uc0\u3588 \u3629 \u3618 \u3604 \u3641 \u3649 \u3621 \u3627 \u3656 \u3634 \u3591 \u3654  \u3649 \u3610 \u3610 \u3648 \u3591 \u3637 \u3618 \u3610 \u3654  \u3651 \u3627 \u3657 \u3614 \u3639 \u3657 \u3609 \u3607 \u3637 \u3656 \u3648 \u3586 \u3634 \u3652 \u3604 \u3657 \u3614 \u3633 \u3585 \u3612 \u3656 \u3629 \u3609 \u3626 \u3656 \u3623 \u3609 \u3605 \u3633 \u3623 \u3585 \u3656 \u3629 \u3609 ", breed: "shiba" \}\
+                ]\
+            \},\
+            \{\
+                q: "2. \uc0\u3648 \u3617 \u3639 \u3656 \u3629 \u3648 \u3585 \u3636 \u3604 \u3588 \u3623 \u3634 \u3617 \u3652 \u3617 \u3656 \u3648 \u3586 \u3657 \u3634 \u3651 \u3592 \u3627 \u3619 \u3639 \u3629 \u3607 \u3632 \u3648 \u3621 \u3634 \u3632 \u3585 \u3633 \u3609 \u3651 \u3609 \u3588 \u3623 \u3634 \u3617 \u3626 \u3633 \u3617 \u3614 \u3633 \u3609 \u3608 \u3660  \u3588 \u3640 \u3603 \u3617 \u3637 \u3649 \u3609 \u3623 \u3607 \u3634 \u3591 \u3592 \u3633 \u3604 \u3585 \u3634 \u3619 \u3629 \u3618 \u3656 \u3634 \u3591 \u3652 \u3619 ?",\
+                options: [\
+                    \{ text: "\uc0\u3651 \u3592 \u3648 \u3618 \u3655 \u3609  \u3651 \u3594 \u3657 \u3609 \u3657 \u3635 \u3648 \u3618 \u3655 \u3609 \u3648 \u3586 \u3657 \u3634 \u3621 \u3641 \u3610  \u3649 \u3621 \u3632 \u3619 \u3633 \u3610 \u3615 \u3633 \u3591 \u3604 \u3657 \u3623 \u3618 \u3648 \u3627 \u3605 \u3640 \u3612 \u3621 \u3648 \u3614 \u3639 \u3656 \u3629 \u3627 \u3634 \u3607 \u3634 \u3591 \u3649 \u3585 \u3657 \u3652 \u3586 \u3619 \u3656 \u3623 \u3617 \u3585 \u3633 \u3609 ", breed: "labrador" \},\
+                    \{ text: "\uc0\u3614 \u3618 \u3634 \u3618 \u3634 \u3617 \u3629 \u3608 \u3636 \u3610 \u3634 \u3618 \u3588 \u3623 \u3634 \u3617 \u3619 \u3641 \u3657 \u3626 \u3638 \u3585 \u3629 \u3618 \u3656 \u3634 \u3591 \u3592 \u3619 \u3636 \u3591 \u3592 \u3633 \u3591  \u3649 \u3621 \u3632 \u3605 \u3657 \u3629 \u3591 \u3585 \u3634 \u3619 \u3588 \u3635 \u3605 \u3629 \u3610 \u3607 \u3637 \u3656 \u3594 \u3633 \u3604 \u3648 \u3592 \u3609 \u3607 \u3633 \u3609 \u3607 \u3637 ", breed: "poodle" \},\
+                    \{ text: "\uc0\u3649 \u3626 \u3604 \u3591 \u3629 \u3634 \u3619 \u3617 \u3603 \u3660 \u3605 \u3633 \u3604 \u3614 \u3657 \u3629 \u3627 \u3619 \u3639 \u3629 \u3604 \u3619 \u3634 \u3617 \u3656 \u3634 \u3648 \u3610 \u3634 \u3654  \u3649 \u3605 \u3656 \u3592 \u3619 \u3636 \u3591 \u3654  \u3650 \u3585 \u3619 \u3608 \u3591 \u3656 \u3634 \u3618 \u3627 \u3634 \u3618 \u3648 \u3619 \u3655 \u3623 \u3617 \u3634 \u3585 ", breed: "husky" \},\
+                    \{ text: "\uc0\u3586 \u3629 \u3609 \u3636 \u3656 \u3591 \u3648 \u3591 \u3637 \u3618 \u3610 \u3648 \u3614 \u3639 \u3656 \u3629 \u3605 \u3633 \u3657 \u3591 \u3626 \u3605 \u3636 \u3585 \u3633 \u3610 \u3605 \u3633 \u3623 \u3648 \u3629 \u3591 \u3585 \u3656 \u3629 \u3609  \u3648 \u3617 \u3639 \u3656 \u3629 \u3629 \u3634 \u3619 \u3617 \u3603 \u3660 \u3604 \u3637 \u3588 \u3656 \u3629 \u3618 \u3585 \u3621 \u3633 \u3610 \u3617 \u3634 \u3588 \u3640 \u3618 ", breed: "shiba" \}\
+                ]\
+            \},\
+            \{\
+                q: "3. \uc0\u3648 \u3604 \u3605 \u3651 \u3609 \u3613 \u3633 \u3609 \u3623 \u3633 \u3609 \u3627 \u3618 \u3640 \u3604 \u3607 \u3637 \u3656 \u3588 \u3640 \u3603 \u3649 \u3621 \u3632 \u3649 \u3615 \u3609 \u3650 \u3611 \u3619 \u3604 \u3611 \u3619 \u3634 \u3609 \u3607 \u3637 \u3656 \u3626 \u3640 \u3604 \u3588 \u3639 \u3629 \u3626 \u3652 \u3605 \u3621 \u3660 \u3652 \u3627 \u3609 ?",\
+                options: [\
+                    \{ text: "\uc0\u3609 \u3629 \u3609 \u3585 \u3629 \u3604 \u3585 \u3633 \u3609 \u3604 \u3641 \u3595 \u3637 \u3619 \u3637 \u3626 \u3660  \u3626 \u3633 \u3656 \u3591 \u3586 \u3629 \u3591 \u3629 \u3619 \u3656 \u3629 \u3618 \u3617 \u3634 \u3607 \u3634 \u3609 \u3607 \u3637 \u3656 \u3610 \u3657 \u3634 \u3609 \u3626 \u3610 \u3634 \u3618 \u3654  \u3652 \u3617 \u3656 \u3623 \u3640 \u3656 \u3609 \u3623 \u3634 \u3618 ", breed: "pug" \},\
+                    \{ text: "\uc0\u3652 \u3611 \u3648 \u3607 \u3637 \u3656 \u3618 \u3623 \u3588 \u3634 \u3648 \u3615 \u3656 \u3609 \u3656 \u3634 \u3619 \u3633 \u3585 \u3654  \u3649 \u3615 \u3609 \u3606 \u3656 \u3634 \u3618 \u3619 \u3641 \u3611 \u3651 \u3627 \u3657  \u3627 \u3619 \u3639 \u3629 \u3652 \u3611 \u3648 \u3604 \u3636 \u3609 \u3648 \u3621 \u3656 \u3609 \u3594 \u3655 \u3629 \u3611 \u3611 \u3636 \u3657 \u3591 ", breed: "poodle" \},\
+                    \{ text: "\uc0\u3629 \u3629 \u3585 \u3652 \u3611 \u3607 \u3635 \u3585 \u3636 \u3592 \u3585 \u3619 \u3619 \u3617 \u3585 \u3621 \u3634 \u3591 \u3649 \u3592 \u3657 \u3591  \u3648 \u3604 \u3636 \u3609 \u3607 \u3634 \u3591 \u3607 \u3656 \u3629 \u3591 \u3648 \u3607 \u3637 \u3656 \u3618 \u3623  \u3612 \u3592 \u3597 \u3616 \u3633 \u3618 \u3621 \u3640 \u3618 \u3654 ", breed: "corgi" \},\
+                    \{ text: "\uc0\u3614 \u3634 \u3585 \u3633 \u3609 \u3652 \u3611 \u3607 \u3635 \u3610 \u3640 \u3597  \u3594 \u3656 \u3623 \u3618 \u3648 \u3627 \u3621 \u3639 \u3629 \u3612 \u3641 \u3657 \u3629 \u3639 \u3656 \u3609  \u3627 \u3619 \u3639 \u3629 \u3652 \u3611 \u3611 \u3636 \u3585 \u3609 \u3636 \u3585 \u3651 \u3609 \u3626 \u3623 \u3609 \u3626 \u3591 \u3610 \u3654 ", breed: "golden" \}\
+                ]\
+            \},\
+            \{\
+                q: "4. \uc0\u3648 \u3623 \u3621 \u3634 \u3649 \u3615 \u3609 \u3591 \u3629 \u3609 \u3627 \u3619 \u3639 \u3629 \u3652 \u3617 \u3656 \u3588 \u3640 \u3618 \u3604 \u3657 \u3623 \u3618  \u3588 \u3640 \u3603 \u3592 \u3632 \u3619 \u3633 \u3610 \u3617 \u3639 \u3629 \u3629 \u3618 \u3656 \u3634 \u3591 \u3652 \u3619 ?",\
+                options: [\
+                    \{ text: "\uc0\u3619 \u3637 \u3610 \u3605 \u3634 \u3617 \u3591 \u3657 \u3629 \u3607 \u3633 \u3609 \u3607 \u3637  \u3595 \u3639 \u3657 \u3629 \u3586 \u3609 \u3617 \u3586 \u3629 \u3591 \u3594 \u3629 \u3610 \u3617 \u3634 \u3591 \u3629 \u3609 \u3591 \u3657 \u3629  \u3618 \u3629 \u3617 \u3651 \u3627 \u3657 \u3648 \u3586 \u3634 \u3594 \u3609 \u3632 \u3648 \u3626 \u3617 \u3629 ", breed: "golden" \},\
+                    \{ text: "\uc0\u3626 \u3632 \u3585 \u3636 \u3604 \u3585 \u3629 \u3604 \u3629 \u3657 \u3629 \u3609 \u3654  \u3606 \u3634 \u3617 \u3623 \u3656 \u3634  '\u3648 \u3588 \u3657 \u3634 \u3607 \u3635 \u3629 \u3632 \u3652 \u3619 \u3612 \u3636 \u3604 \u3648 \u3627 \u3619 \u3629 \u3605 \u3633 \u3623 \u3648 \u3629 \u3591 ?' \u3604 \u3657 \u3623 \u3618 \u3626 \u3634 \u3618 \u3605 \u3634 \u3605 \u3634 \u3649 \u3611 \u3659 \u3623 ", breed: "chihuahua" \},\
+                    \{ text: "\uc0\u3611 \u3621 \u3656 \u3629 \u3618 \u3651 \u3627 \u3657 \u3648 \u3623 \u3621 \u3634 \u3612 \u3656 \u3634 \u3609 \u3652 \u3611 \u3649 \u3611 \u3658 \u3610 \u3609 \u3638 \u3591  \u3649 \u3621 \u3657 \u3623 \u3607 \u3633 \u3585 \u3604 \u3657 \u3623 \u3618 \u3617 \u3640 \u3585 \u3605 \u3621 \u3585 \u3630 \u3634 \u3654  \u3651 \u3627 \u3657 \u3627 \u3621 \u3640 \u3604 \u3627 \u3633 \u3623 \u3648 \u3619 \u3634 \u3632 ", breed: "husky" \},\
+                    \{ text: "\uc0\u3611 \u3621 \u3656 \u3629 \u3618 \u3651 \u3627 \u3657 \u3629 \u3637 \u3585 \u3613 \u3656 \u3634 \u3618 \u3629 \u3634 \u3619 \u3617 \u3603 \u3660 \u3648 \u3618 \u3655 \u3609 \u3621 \u3591 \u3585 \u3656 \u3629 \u3609  \u3649 \u3621 \u3657 \u3623 \u3588 \u3656 \u3629 \u3618 \u3648 \u3586 \u3657 \u3634 \u3652 \u3611 \u3588 \u3640 \u3618 \u3629 \u3618 \u3656 \u3634 \u3591 \u3626 \u3640 \u3586 \u3640 \u3617 ", breed: "labrador" \}\
+                ]\
+            \},\
+            \{\
+                q: "5. \uc0\u3616 \u3634 \u3625 \u3634 \u3588 \u3623 \u3634 \u3617 \u3619 \u3633 \u3585  (Love Language) \u3607 \u3637 \u3656 \u3588 \u3640 \u3603 \u3594 \u3629 \u3610 \u3649 \u3626 \u3604 \u3591 \u3629 \u3629 \u3585 \u3651 \u3627 \u3657 \u3649 \u3615 \u3609 \u3648 \u3627 \u3655 \u3609 \u3610 \u3656 \u3629 \u3618 \u3607 \u3637 \u3656 \u3626 \u3640 \u3604 \u3588 \u3639 \u3629 \u3629 \u3632 \u3652 \u3619 ?",\
+                options: [\
+                    \{ text: "\uc0\u3585 \u3634 \u3619 \u3626 \u3633 \u3617 \u3612 \u3633 \u3626  \u3585 \u3629 \u3604  \u3592 \u3633 \u3610 \u3617 \u3639 \u3629  \u3626 \u3585 \u3636 \u3609 \u3594 \u3636 \u3614 \u3605 \u3621 \u3629 \u3604 \u3648 \u3623 \u3621 \u3634 \u3607 \u3637 \u3656 \u3629 \u3618 \u3641 \u3656 \u3651 \u3585 \u3621 \u3657 \u3585 \u3633 \u3609 ", breed: "chihuahua" \},\
+                    \{ text: "\uc0\u3585 \u3634 \u3619 \u3604 \u3641 \u3649 \u3621 \u3648 \u3607 \u3588 \u3649 \u3588 \u3619 \u3660  \u3588 \u3629 \u3618 \u3610 \u3619 \u3636 \u3585 \u3634 \u3619  \u3649 \u3621 \u3632 \u3588 \u3629 \u3618 \u3594 \u3656 \u3623 \u3618 \u3648 \u3627 \u3621 \u3639 \u3629 \u3595 \u3633 \u3614 \u3614 \u3629 \u3619 \u3660 \u3605 \u3607 \u3640 \u3585 \u3648 \u3619 \u3639 \u3656 \u3629 \u3591 ", breed: "labrador" \},\
+                    \{ text: "\uc0\u3585 \u3634 \u3619 \u3614 \u3641 \u3604 \u3588 \u3635 \u3627 \u3623 \u3634 \u3609  \u3594 \u3617 \u3648 \u3594 \u3618  \u3588 \u3629 \u3618 \u3626 \u3656 \u3591 \u3586 \u3657 \u3629 \u3588 \u3623 \u3634 \u3617 \u3610 \u3629 \u3585 \u3619 \u3633 \u3585 \u3649 \u3621 \u3632 \u3627 \u3656 \u3623 \u3591 \u3651 \u3618 ", breed: "poodle" \},\
+                    \{ text: "\uc0\u3585 \u3634 \u3619 \u3585 \u3619 \u3632 \u3607 \u3635 \u3607 \u3637 \u3656 \u3626 \u3617 \u3656 \u3635 \u3648 \u3626 \u3617 \u3629  \u3595 \u3639 \u3656 \u3629 \u3626 \u3633 \u3605 \u3618 \u3660  \u3649 \u3621 \u3632 \u3588 \u3623 \u3634 \u3617 \u3629 \u3618 \u3641 \u3656 \u3648 \u3588 \u3637 \u3618 \u3591 \u3586 \u3657 \u3634 \u3591 \u3585 \u3633 \u3609 \u3648 \u3626 \u3617 \u3629 ", breed: "shiba" \}\
+                ]\
+            \},\
+            \{\
+                q: "6. \uc0\u3606 \u3657 \u3634 \u3649 \u3615 \u3609 \u3605 \u3657 \u3629 \u3591 \u3652 \u3611 \u3591 \u3634 \u3609 \u3611 \u3634 \u3619 \u3660 \u3605 \u3637 \u3657 \u3627 \u3619 \u3639 \u3629 \u3629 \u3629 \u3585 \u3652 \u3611 \u3648 \u3607 \u3637 \u3656 \u3618 \u3623 \u3585 \u3633 \u3610 \u3648 \u3614 \u3639 \u3656 \u3629 \u3609 \u3650 \u3604 \u3618 \u3652 \u3617 \u3656 \u3617 \u3637 \u3588 \u3640 \u3603  \u3588 \u3640 \u3603 \u3619 \u3641 \u3657 \u3626 \u3638 \u3585 \u3629 \u3618 \u3656 \u3634 \u3591 \u3652 \u3619 ?",\
+                options: [\
+                    \{ text: "\uc0\u3618 \u3636 \u3609 \u3604 \u3637 \u3651 \u3627 \u3657 \u3652 \u3611 \u3648 \u3605 \u3655 \u3617 \u3607 \u3637 \u3656  \u3626 \u3609 \u3633 \u3610 \u3626 \u3609 \u3640 \u3609 \u3651 \u3627 \u3657 \u3648 \u3586 \u3634 \u3617 \u3637 \u3648 \u3623 \u3621 \u3634 \u3626 \u3609 \u3640 \u3585 \u3585 \u3633 \u3610 \u3648 \u3614 \u3639 \u3656 \u3629 \u3609 \u3654 ", breed: "golden" \},\
+                    \{ text: "\uc0\u3651 \u3627 \u3657 \u3652 \u3611 \u3652 \u3604 \u3657  \u3649 \u3605 \u3656 \u3605 \u3657 \u3629 \u3591 \u3588 \u3629 \u3618 \u3619 \u3634 \u3618 \u3591 \u3634 \u3609 \u3605 \u3633 \u3623  \u3588 \u3629 \u3618 \u3626 \u3656 \u3591 \u3619 \u3641 \u3611 \u3617 \u3634 \u3629 \u3633 \u3611 \u3648 \u3604 \u3605 \u3648 \u3619 \u3639 \u3656 \u3629 \u3618 \u3654  \u3609 \u3657 \u3634 ", breed: "chihuahua" \},\
+                    \{ text: "\uc0\u3594 \u3636 \u3621 \u3617 \u3634 \u3585  \u3606 \u3639 \u3629 \u3648 \u3611 \u3655 \u3609 \u3650 \u3629 \u3585 \u3634 \u3626 \u3604 \u3637 \u3607 \u3637 \u3656 \u3592 \u3632 \u3652 \u3604 \u3657 \u3614 \u3633 \u3585 \u3612 \u3656 \u3629 \u3609 \u3609 \u3629 \u3609 \u3604 \u3641 \u3627 \u3609 \u3633 \u3591 \u3618 \u3634 \u3623 \u3654  \u3588 \u3609 \u3648 \u3604 \u3637 \u3618 \u3623 ", breed: "pug" \},\
+                    \{ text: "\uc0\u3626 \u3656 \u3591 \u3586 \u3657 \u3629 \u3588 \u3623 \u3634 \u3617 \u3649 \u3595 \u3623 \u3630 \u3634 \u3654  \u3610 \u3629 \u3585 \u3649 \u3615 \u3609 \u3623 \u3656 \u3634  '\u3629 \u3618 \u3656 \u3634 \u3621 \u3639 \u3617 \u3595 \u3639 \u3657 \u3629 \u3586 \u3629 \u3591 \u3629 \u3619 \u3656 \u3629 \u3618 \u3585 \u3621 \u3633 \u3610 \u3617 \u3634 \u3613 \u3634 \u3585 \u3604 \u3657 \u3623 \u3618 !'", breed: "corgi" \}\
+                ]\
+            \},\
+            \{\
+                q: "7. \uc0\u3627 \u3634 \u3585 \u3649 \u3615 \u3609 \u3595 \u3639 \u3657 \u3629 \u3586 \u3629 \u3591 \u3586 \u3623 \u3633 \u3597 \u3607 \u3637 \u3656 \u3588 \u3640 \u3603 \u3652 \u3617 \u3656 \u3588 \u3656 \u3629 \u3618 \u3652 \u3604 \u3657 \u3651 \u3594 \u3657 \u3617 \u3634 \u3651 \u3627 \u3657  \u3588 \u3640 \u3603 \u3592 \u3632 \u3605 \u3629 \u3610 \u3619 \u3633 \u3610 \u3629 \u3618 \u3656 \u3634 \u3591 \u3652 \u3619 ?",\
+                options: [\
+                    \{ text: "\uc0\u3618 \u3636 \u3657 \u3617 \u3585 \u3623 \u3657 \u3634 \u3591  \u3604 \u3637 \u3651 \u3592 \u3626 \u3640 \u3604 \u3605 \u3633 \u3623  \u3586 \u3629 \u3610 \u3588 \u3640 \u3603 \u3649 \u3615 \u3609 \u3629 \u3618 \u3656 \u3634 \u3591 \u3605 \u3633 \u3657 \u3591 \u3651 \u3592  \u3648 \u3614 \u3619 \u3634 \u3632 \u3649 \u3588 \u3619 \u3660 \u3588 \u3623 \u3634 \u3617 \u3619 \u3641 \u3657 \u3626 \u3638 \u3585 \u3649 \u3615 \u3609 \u3617 \u3634 \u3585 \u3654 ", breed: "golden" \},\
+                    \{ text: "\uc0\u3594 \u3639 \u3656 \u3609 \u3594 \u3617 \u3588 \u3623 \u3634 \u3617 \u3609 \u3656 \u3634 \u3619 \u3633 \u3585 \u3609 \u3656 \u3634 \u3648 \u3629 \u3655 \u3609 \u3604 \u3641 \u3586 \u3629 \u3591 \u3649 \u3615 \u3609  \u3649 \u3621 \u3632 \u3648 \u3585 \u3655 \u3610 \u3652 \u3623 \u3657 \u3629 \u3618 \u3656 \u3634 \u3591 \u3604 \u3637 \u3607 \u3637 \u3656 \u3626 \u3640 \u3604 ", breed: "labrador" \},\
+                    \{ text: "\uc0\u3594 \u3617 \u3649 \u3615 \u3609 \u3652 \u3611 \u3585 \u3656 \u3629 \u3609  \u3649 \u3621 \u3657 \u3623 \u3588 \u3656 \u3629 \u3618 \u3649 \u3629 \u3610 \u3610 \u3629 \u3585 \u3649 \u3595 \u3623 \u3654  \u3586 \u3635 \u3654  \u3623 \u3633 \u3609 \u3627 \u3621 \u3633 \u3591 ", breed: "corgi" \},\
+                    \{ text: "\uc0\u3586 \u3629 \u3610 \u3588 \u3640 \u3603 \u3605 \u3634 \u3617 \u3617 \u3634 \u3619 \u3618 \u3634 \u3607  \u3615 \u3629 \u3619 \u3660 \u3617 \u3648 \u3618 \u3629 \u3632 \u3609 \u3636 \u3604 \u3609 \u3638 \u3591 \u3649 \u3605 \u3656 \u3592 \u3619 \u3636 \u3591 \u3654  \u3585 \u3655 \u3649 \u3629 \u3610 \u3611 \u3619 \u3632 \u3607 \u3633 \u3610 \u3651 \u3592 \u3586 \u3657 \u3634 \u3591 \u3651 \u3609 ", breed: "shiba" \}\
+                ]\
+            \},\
+            \{\
+                q: "8. \uc0\u3648 \u3623 \u3621 \u3634 \u3649 \u3615 \u3609 \u3594 \u3623 \u3609 \u3652 \u3611 \u3607 \u3635 \u3585 \u3636 \u3592 \u3585 \u3619 \u3619 \u3617 \u3607 \u3637 \u3656 \u3588 \u3640 \u3603 \u3652 \u3617 \u3656 \u3606 \u3609 \u3633 \u3604 \u3627 \u3619 \u3639 \u3629 \u3652 \u3617 \u3656 \u3629 \u3618 \u3634 \u3585 \u3607 \u3635 ...",\
+                options: [\
+                    \{ text: "\uc0\u3618 \u3629 \u3617 \u3652 \u3611 \u3649 \u3621 \u3632 \u3621 \u3640 \u3618 \u3604 \u3657 \u3623 \u3618 \u3648 \u3605 \u3655 \u3617 \u3607 \u3637 \u3656  \u3648 \u3614 \u3619 \u3634 \u3632 \u3648 \u3627 \u3655 \u3609 \u3649 \u3615 \u3609 \u3617 \u3637 \u3588 \u3623 \u3634 \u3617 \u3626 \u3640 \u3586 \u3648 \u3619 \u3634 \u3585 \u3655 \u3626 \u3640 \u3586 \u3651 \u3592 ", breed: "labrador" \},\
+                    \{ text: "\uc0\u3652 \u3611 \u3619 \u3656 \u3623 \u3617 \u3604 \u3657 \u3623 \u3618  \u3649 \u3605 \u3656 \u3617 \u3633 \u3585 \u3592 \u3632 \u3617 \u3637 \u3617 \u3640 \u3617 \u3629 \u3657 \u3629 \u3609 \u3651 \u3627 \u3657 \u3649 \u3615 \u3609 \u3588 \u3629 \u3618 \u3604 \u3641 \u3649 \u3621 \u3611 \u3619 \u3632 \u3588 \u3610 \u3611 \u3619 \u3632 \u3591 \u3617 ", breed: "chihuahua" \},\
+                    \{ text: "\uc0\u3621 \u3629 \u3591 \u3607 \u3635 \u3604 \u3641 \u3629 \u3618 \u3656 \u3634 \u3591 \u3626 \u3609 \u3640 \u3585 \u3626 \u3609 \u3634 \u3609  \u3630 \u3634 \u3654  \u3652 \u3617 \u3656 \u3595 \u3637 \u3648 \u3619 \u3637 \u3618 \u3626  \u3606 \u3639 \u3629 \u3648 \u3611 \u3655 \u3609 \u3611 \u3619 \u3632 \u3626 \u3610 \u3585 \u3634 \u3619 \u3603 \u3660 \u3651 \u3627 \u3617 \u3656 ", breed: "husky" \},\
+                    \{ text: "\uc0\u3610 \u3629 \u3585 \u3605 \u3619 \u3591 \u3654  \u3629 \u3618 \u3656 \u3634 \u3591 \u3609 \u3640 \u3656 \u3617 \u3609 \u3623 \u3621  \u3649 \u3605 \u3656 \u3614 \u3619 \u3657 \u3629 \u3617 \u3592 \u3632 \u3609 \u3633 \u3656 \u3591 \u3619 \u3629 \u3627 \u3619 \u3639 \u3629 \u3626 \u3609 \u3633 \u3610 \u3626 \u3609 \u3640 \u3609 \u3629 \u3618 \u3641 \u3656 \u3586 \u3657 \u3634 \u3591 \u3654 ", breed: "shiba" \}\
+                ]\
+            \},\
+            \{\
+                q: "9. \uc0\u3585 \u3636 \u3592 \u3585 \u3619 \u3619 \u3617 \u3607 \u3637 \u3656 \u3588 \u3640 \u3603 \u3594 \u3629 \u3610 \u3607 \u3635 \u3617 \u3634 \u3585 \u3607 \u3637 \u3656 \u3626 \u3640 \u3604 \u3648 \u3623 \u3621 \u3634 \u3629 \u3618 \u3641 \u3656 \u3585 \u3633 \u3610 \u3649 \u3615 \u3609 \u3626 \u3629 \u3591 \u3588 \u3609 \u3651 \u3609 \u3623 \u3633 \u3609 \u3623 \u3656 \u3634 \u3591 ?",\
+                options: [\
+                    \{ text: "\uc0\u3585 \u3629 \u3604 \u3585 \u3633 \u3609  \u3585 \u3621 \u3636 \u3657 \u3591 \u3652 \u3611 \u3617 \u3634 \u3585 \u3610 \u3609 \u3648 \u3605 \u3637 \u3618 \u3591  \u3626 \u3585 \u3636 \u3609 \u3594 \u3636 \u3614  \u3629 \u3657 \u3629 \u3609 \u3649 \u3615 \u3609 \u3652 \u3617 \u3656 \u3627 \u3618 \u3640 \u3604 ", breed: "chihuahua" \},\
+                    \{ text: "\uc0\u3609 \u3629 \u3609 \u3626 \u3621 \u3610  \u3604 \u3641 \u3627 \u3609 \u3633 \u3591 \u3618 \u3634 \u3623 \u3654  \u3614 \u3633 \u3585 \u3612 \u3656 \u3629 \u3609  \u3594 \u3634 \u3619 \u3660 \u3592 \u3614 \u3621 \u3633 \u3591 \u3591 \u3634 \u3609 \u3619 \u3656 \u3634 \u3591 \u3585 \u3634 \u3618 ", breed: "pug" \},\
+                    \{ text: "\uc0\u3594 \u3656 \u3623 \u3618 \u3585 \u3633 \u3609 \u3607 \u3635 \u3629 \u3634 \u3627 \u3634 \u3619  \u3607 \u3635 \u3588 \u3623 \u3634 \u3617 \u3626 \u3632 \u3629 \u3634 \u3604 \u3627 \u3657 \u3629 \u3591 \u3592 \u3633 \u3604 \u3610 \u3657 \u3634 \u3609 \u3619 \u3656 \u3623 \u3617 \u3585 \u3633 \u3609 ", breed: "labrador" \},\
+                    \{ text: "\uc0\u3648 \u3621 \u3656 \u3609 \u3648 \u3585 \u3617 \u3619 \u3656 \u3623 \u3617 \u3585 \u3633 \u3609  \u3649 \u3585 \u3621 \u3657 \u3591 \u3585 \u3633 \u3609  \u3627 \u3618 \u3629 \u3585 \u3621 \u3657 \u3629 \u3626 \u3609 \u3640 \u3585 \u3626 \u3609 \u3634 \u3609 \u3605 \u3621 \u3585 \u3648 \u3630 \u3630 \u3634 ", breed: "husky" \}\
+                ]\
+            \},\
+            \{\
+                q: "10. \uc0\u3606 \u3657 \u3634 \u3649 \u3615 \u3609 \u3606 \u3634 \u3617 \u3588 \u3640 \u3603 \u3623 \u3656 \u3634  '\u3619 \u3633 \u3585 \u3648 \u3588 \u3657 \u3634 \u3617 \u3634 \u3585 \u3649 \u3588 \u3656 \u3652 \u3627 \u3609 ?' \u3588 \u3640 \u3603 \u3592 \u3632 \u3605 \u3629 \u3610 \u3629 \u3618 \u3656 \u3634 \u3591 \u3652 \u3619 ?",\
+                options: [\
+                    \{ text: "'\uc0\u3619 \u3633 \u3585 \u3617 \u3634 \u3585 \u3607 \u3637 \u3656 \u3626 \u3640 \u3604 \u3651 \u3609 \u3650 \u3621 \u3585 \u3585 \u3585  \u3614 \u3619 \u3657 \u3629 \u3617 \u3648 \u3611 \u3618 \u3660 \u3649 \u3621 \u3632 \u3618 \u3585 \u3627 \u3633 \u3623 \u3651 \u3592 \u3651 \u3627 \u3657 \u3648 \u3608 \u3629 \u3607 \u3633 \u3657 \u3591 \u3627 \u3617 \u3604 \u3648 \u3621 \u3618 !'", breed: "golden" \},\
+                    \{ text: "'\uc0\u3619 \u3633 \u3585 \u3604 \u3636 ... \u3649 \u3605 \u3656 \u3615 \u3629 \u3619 \u3660 \u3617 \u3648 \u3618 \u3629 \u3632 \u3627 \u3609 \u3656 \u3629 \u3618  \u3652 \u3617 \u3656 \u3614 \u3641 \u3604 \u3648 \u3618 \u3629 \u3632  \u3648 \u3592 \u3655 \u3610 \u3588 \u3629  \u3604 \u3641 \u3585 \u3634 \u3619 \u3585 \u3619 \u3632 \u3607 \u3635 \u3648 \u3629 \u3634 \u3621 \u3632 \u3585 \u3633 \u3609 !'", breed: "shiba" \},\
+                    \{ text: "'\uc0\u3619 \u3633 \u3585 \u3648 \u3607 \u3656 \u3634 \u3592 \u3633 \u3585 \u3619 \u3623 \u3634 \u3621 \u3648 \u3621 \u3618 ! \u3606 \u3657 \u3634 \u3652 \u3617 \u3656 \u3617 \u3637 \u3648 \u3608 \u3629  \u3648 \u3588 \u3657 \u3634 \u3588 \u3591 \u3610 \u3657 \u3634 \u3605 \u3634 \u3618 \u3649 \u3609 \u3656 \u3654 !' (\u3607 \u3635 \u3627 \u3609 \u3657 \u3634 \u3604 \u3619 \u3634 \u3617 \u3656 \u3634 )", breed: "husky" \},\
+                    \{ text: "'\uc0\u3619 \u3633 \u3585 \u3617 \u3634 \u3585 \u3648 \u3607 \u3656 \u3634 \u3648 \u3604 \u3636 \u3617 \u3607 \u3640 \u3585 \u3623 \u3633 \u3609  \u3649 \u3621 \u3632 \u3592 \u3632 \u3619 \u3633 \u3585 \u3605 \u3621 \u3629 \u3604 \u3652 \u3611 \u3629 \u3618 \u3656 \u3634 \u3591 \u3617 \u3633 \u3656 \u3609 \u3588 \u3591 \u3609 \u3632 '", breed: "labrador" \}\
+                ]\
+            \},\
+            \{\
+                q: "11. \uc0\u3648 \u3617 \u3639 \u3656 \u3629 \u3648 \u3592 \u3629 \u3626 \u3606 \u3634 \u3609 \u3585 \u3634 \u3619 \u3603 \u3660 \u3593 \u3640 \u3585 \u3648 \u3593 \u3636 \u3609 \u3627 \u3619 \u3639 \u3629 \u3649 \u3615 \u3609 \u3605 \u3657 \u3629 \u3591 \u3585 \u3634 \u3619 \u3588 \u3623 \u3634 \u3617 \u3594 \u3656 \u3623 \u3618 \u3648 \u3627 \u3621 \u3639 \u3629 \u3604 \u3656 \u3623 \u3609  \u3588 \u3640 \u3603 \u3588 \u3639 \u3629 ...",\
+                options: [\
+                    \{ text: "\uc0\u3605 \u3633 \u3657 \u3591 \u3626 \u3605 \u3636 \u3607 \u3633 \u3609 \u3607 \u3637  \u3623 \u3634 \u3591 \u3649 \u3612 \u3609 \u3649 \u3585 \u3657 \u3652 \u3586 \u3611 \u3633 \u3597 \u3627 \u3634 \u3629 \u3618 \u3656 \u3634 \u3591 \u3617 \u3637 \u3619 \u3632 \u3610 \u3610 \u3649 \u3621 \u3632 \u3614 \u3638 \u3656 \u3591 \u3614 \u3634 \u3652 \u3604 \u3657 ", breed: "labrador" \},\
+                    \{ text: "\uc0\u3619 \u3637 \u3610 \u3610 \u3636 \u3656 \u3591 \u3652 \u3611 \u3627 \u3634 \u3607 \u3633 \u3609 \u3607 \u3637  \u3614 \u3619 \u3657 \u3629 \u3617 \u3611 \u3585 \u3611 \u3657 \u3629 \u3591 \u3649 \u3615 \u3609 \u3648 \u3605 \u3655 \u3617 \u3607 \u3637 \u3656 \u3649 \u3610 \u3610 \u3652 \u3617 \u3656 \u3585 \u3621 \u3633 \u3623 \u3651 \u3588 \u3619 ", breed: "chihuahua" \},\
+                    \{ text: "\uc0\u3588 \u3629 \u3618 \u3629 \u3618 \u3641 \u3656 \u3586 \u3657 \u3634 \u3591 \u3654  \u3611 \u3621 \u3629 \u3610 \u3611 \u3619 \u3632 \u3650 \u3621 \u3617  \u3651 \u3627 \u3657 \u3585 \u3635 \u3621 \u3633 \u3591 \u3651 \u3592  \u3649 \u3621 \u3632 \u3585 \u3629 \u3604 \u3652 \u3623 \u3657 \u3649 \u3609 \u3656 \u3609 \u3654 ", breed: "golden" \},\
+                    \{ text: "\uc0\u3627 \u3634 \u3607 \u3634 \u3591 \u3629 \u3629 \u3585 \u3604 \u3657 \u3623 \u3618 \u3588 \u3623 \u3634 \u3617 \u3593 \u3621 \u3634 \u3604  \u3611 \u3619 \u3634 \u3604 \u3648 \u3611 \u3619 \u3637 \u3618 \u3623  \u3594 \u3656 \u3634 \u3591 \u3626 \u3633 \u3591 \u3648 \u3585 \u3605 ", breed: "poodle" \}\
+                ]\
+            \},\
+            \{\
+                q: "12. \uc0\u3648 \u3623 \u3621 \u3634 \u3649 \u3615 \u3609 \u3649 \u3605 \u3656 \u3591 \u3605 \u3633 \u3623 \u3594 \u3640 \u3604 \u3651 \u3627 \u3617 \u3656 \u3649 \u3621 \u3657 \u3623 \u3617 \u3634 \u3606 \u3634 \u3617 \u3588 \u3623 \u3634 \u3617 \u3648 \u3627 \u3655 \u3609 \u3592 \u3634 \u3585 \u3588 \u3640 \u3603 ...",\
+                options: [\
+                    \{ text: "\uc0\u3594 \u3617 \u3623 \u3656 \u3634 \u3609 \u3656 \u3634 \u3619 \u3633 \u3585 \u3617 \u3634 \u3585 \u3654  \u3626 \u3623 \u3618 /\u3627 \u3621 \u3656 \u3629 \u3607 \u3637 \u3656 \u3626 \u3640 \u3604  \u3594 \u3617 \u3652 \u3617 \u3656 \u3627 \u3618 \u3640 \u3604 \u3611 \u3634 \u3585 \u3651 \u3627 \u3657 \u3649 \u3615 \u3609 \u3617 \u3633 \u3656 \u3609 \u3651 \u3592 ", breed: "poodle" \},\
+                    \{ text: "\uc0\u3617 \u3629 \u3591 \u3604 \u3657 \u3623 \u3618 \u3626 \u3634 \u3618 \u3605 \u3634 \u3629 \u3610 \u3629 \u3640 \u3656 \u3609  \u3618 \u3636 \u3657 \u3617  \u3649 \u3621 \u3657 \u3623 \u3610 \u3629 \u3585 \u3623 \u3656 \u3634  '\u3604 \u3641 \u3604 \u3637 \u3649 \u3621 \u3632 \u3648 \u3627 \u3617 \u3634 \u3632 \u3585 \u3633 \u3610 \u3648 \u3608 \u3629 \u3617 \u3634 \u3585 \u3588 \u3619 \u3633 \u3610 /\u3588 \u3656 \u3632 '", breed: "golden" \},\
+                    \{ text: "\uc0\u3649 \u3595 \u3623 \u3586 \u3635 \u3654  \u3629 \u3634 \u3619 \u3617 \u3603 \u3660 \u3604 \u3637  \u3649 \u3621 \u3657 \u3623 \u3588 \u3656 \u3629 \u3618 \u3594 \u3617 \u3623 \u3656 \u3634 \u3609 \u3656 \u3634 \u3619 \u3633 \u3585 \u3604 \u3637 \u3609 \u3632 ", breed: "corgi" \},\
+                    \{ text: "\uc0\u3614 \u3618 \u3633 \u3585 \u3627 \u3609 \u3657 \u3634 \u3619 \u3633 \u3610  \u3649 \u3585 \u3621 \u3657 \u3591 \u3607 \u3635 \u3648 \u3611 \u3655 \u3609 \u3648 \u3593 \u3618 \u3654  \u3649 \u3605 \u3656 \u3649 \u3629 \u3610 \u3617 \u3629 \u3591 \u3649 \u3621 \u3632 \u3594 \u3617 \u3651 \u3609 \u3651 \u3592 \u3623 \u3656 \u3634 \u3609 \u3656 \u3634 \u3619 \u3633 \u3585 \u3592 \u3633 \u3591 ", breed: "shiba" \}\
+                ]\
+            \},\
+            \{\
+                q: "13. \uc0\u3626 \u3636 \u3656 \u3591 \u3607 \u3637 \u3656 \u3588 \u3640 \u3603 \u3619 \u3633 \u3610 \u3652 \u3617 \u3656 \u3652 \u3604 \u3657 \u3617 \u3634 \u3585 \u3607 \u3637 \u3656 \u3626 \u3640 \u3604 \u3651 \u3609 \u3588 \u3623 \u3634 \u3617 \u3626 \u3633 \u3617 \u3614 \u3633 \u3609 \u3608 \u3660 \u3588 \u3639 \u3629 \u3629 \u3632 \u3652 \u3619 ?",\
+                options: [\
+                    \{ text: "\uc0\u3585 \u3634 \u3619 \u3650 \u3585 \u3627 \u3585 \u3611 \u3636 \u3604 \u3610 \u3633 \u3591  \u3649 \u3621 \u3632 \u3588 \u3623 \u3634 \u3617 \u3652 \u3617 \u3656 \u3595 \u3639 \u3656 \u3629 \u3626 \u3633 \u3605 \u3618 \u3660 \u3605 \u3656 \u3629 \u3585 \u3633 \u3609 ", breed: "shiba" \},\
+                    \{ text: "\uc0\u3585 \u3634 \u3619 \u3621 \u3632 \u3648 \u3621 \u3618  \u3652 \u3617 \u3656 \u3651 \u3626 \u3656 \u3651 \u3592  \u3649 \u3621 \u3632 \u3652 \u3617 \u3656 \u3617 \u3637 \u3648 \u3623 \u3621 \u3634 \u3588 \u3640 \u3603 \u3616 \u3634 \u3614 \u3651 \u3627 \u3657 \u3585 \u3633 \u3609 \u3648 \u3621 \u3618 ", breed: "poodle" \},\
+                    \{ text: "\uc0\u3588 \u3623 \u3634 \u3617 \u3648 \u3618 \u3655 \u3609 \u3594 \u3634  \u3651 \u3626 \u3656 \u3651 \u3592 \u3588 \u3609 \u3629 \u3639 \u3656 \u3609 \u3617 \u3634 \u3585 \u3585 \u3623 \u3656 \u3634 \u3649 \u3615 \u3609 \u3605 \u3633 \u3623 \u3648 \u3629 \u3591 ", breed: "chihuahua" \},\
+                    \{ text: "\uc0\u3610 \u3619 \u3619 \u3618 \u3634 \u3585 \u3634 \u3624 \u3607 \u3637 \u3656 \u3605 \u3638 \u3591 \u3648 \u3588 \u3619 \u3637 \u3618 \u3604  \u3629 \u3634 \u3619 \u3617 \u3603 \u3660 \u3648 \u3626 \u3637 \u3618 \u3651 \u3626 \u3656 \u3585 \u3633 \u3609 \u3605 \u3621 \u3629 \u3604 \u3648 \u3623 \u3621 \u3634 ", breed: "pug" \}\
+                ]\
+            \},\
+            \{\
+                q: "14. \uc0\u3626 \u3652 \u3605 \u3621 \u3660 \u3585 \u3634 \u3619 \u3626 \u3656 \u3591 \u3586 \u3657 \u3629 \u3588 \u3623 \u3634 \u3617 \u3588 \u3640 \u3618 \u3649 \u3594 \u3605 \u3585 \u3633 \u3610 \u3649 \u3615 \u3609 \u3651 \u3609 \u3649 \u3605 \u3656 \u3621 \u3632 \u3623 \u3633 \u3609 \u3648 \u3611 \u3655 \u3609 \u3649 \u3610 \u3610 \u3652 \u3627 \u3609 ?",\
+                options: [\
+                    \{ text: "\uc0\u3626 \u3656 \u3591 \u3626 \u3605 \u3636 \u3585 \u3648 \u3585 \u3629 \u3619 \u3660 \u3609 \u3656 \u3634 \u3619 \u3633 \u3585 \u3654  \u3586 \u3618 \u3633 \u3609 \u3629 \u3657 \u3629 \u3609  \u3610 \u3629 \u3585 \u3619 \u3633 \u3585  \u3610 \u3629 \u3585 \u3588 \u3636 \u3604 \u3606 \u3638 \u3591 \u3605 \u3621 \u3629 \u3604 \u3623 \u3633 \u3609 ", breed: "poodle" \},\
+                    \{ text: "\uc0\u3626 \u3656 \u3591 \u3617 \u3637 \u3617 \u3605 \u3621 \u3585 \u3654  \u3588 \u3621 \u3636 \u3611 \u3586 \u3635 \u3654  \u3649 \u3585 \u3621 \u3657 \u3591 \u3649 \u3595 \u3623 \u3585 \u3633 \u3609 \u3607 \u3633 \u3657 \u3591 \u3623 \u3633 \u3609 ", breed: "husky" \},\
+                    \{ text: "\uc0\u3607 \u3633 \u3585 \u3606 \u3634 \u3617 \u3588 \u3623 \u3634 \u3617 \u3648 \u3619 \u3637 \u3618 \u3610 \u3619 \u3657 \u3629 \u3618  '\u3585 \u3636 \u3609 \u3586 \u3657 \u3634 \u3623 \u3627 \u3619 \u3639 \u3629 \u3618 \u3633 \u3591 ? \u3606 \u3638 \u3591 \u3610 \u3657 \u3634 \u3609 \u3627 \u3619 \u3639 \u3629 \u3618 \u3633 \u3591 \u3588 \u3619 \u3633 \u3610 /\u3588 \u3656 \u3632 '", breed: "labrador" \},\
+                    \{ text: "\uc0\u3626 \u3656 \u3591 \u3586 \u3657 \u3629 \u3588 \u3623 \u3634 \u3617 \u3626 \u3633 \u3657 \u3609 \u3654  \u3585 \u3619 \u3632 \u3594 \u3633 \u3610  \u3648 \u3609 \u3657 \u3609 \u3588 \u3640 \u3618 \u3648 \u3619 \u3639 \u3656 \u3629 \u3591 \u3626 \u3635 \u3588 \u3633 \u3597  \u3649 \u3605 \u3656 \u3617 \u3633 \u3656 \u3609 \u3588 \u3591 ", breed: "shiba" \}\
+                ]\
+            \},\
+            \{\
+                q: "15. \uc0\u3626 \u3635 \u3627 \u3619 \u3633 \u3610 \u3588 \u3640 \u3603 \u3649 \u3621 \u3657 \u3623  \u3609 \u3636 \u3618 \u3634 \u3617 \u3586 \u3629 \u3591  '\u3588 \u3623 \u3634 \u3617 \u3626 \u3633 \u3617 \u3614 \u3633 \u3609 \u3608 \u3660 \u3607 \u3637 \u3656 \u3626 \u3617 \u3610 \u3641 \u3619 \u3603 \u3660 \u3649 \u3610 \u3610 ' \u3588 \u3639 \u3629 \u3629 \u3632 \u3652 \u3619 ?",\
+                options: [\
+                    \{ text: "\uc0\u3585 \u3634 \u3619 \u3652 \u3604 \u3657 \u3648 \u3611 \u3655 \u3609 \u3614 \u3639 \u3657 \u3609 \u3607 \u3637 \u3656 \u3611 \u3621 \u3629 \u3604 \u3616 \u3633 \u3618  (Safe Zone) \u3629 \u3610 \u3629 \u3640 \u3656 \u3609 \u3607 \u3637 \u3656 \u3588 \u3629 \u3618 \u3604 \u3641 \u3649 \u3621 \u3585 \u3633 \u3609 \u3649 \u3621 \u3632 \u3585 \u3633 \u3609 ", breed: "golden" \},\
+                    \{ text: "\uc0\u3588 \u3623 \u3634 \u3617 \u3626 \u3610 \u3634 \u3618 \u3651 \u3592  \u3652 \u3604 \u3657 \u3648 \u3611 \u3655 \u3609 \u3605 \u3633 \u3623 \u3586 \u3629 \u3591 \u3605 \u3633 \u3623 \u3648 \u3629 \u3591  \u3652 \u3617 \u3656 \u3605 \u3657 \u3629 \u3591 \u3613 \u3639 \u3609  \u3649 \u3621 \u3632 \u3629 \u3618 \u3641 \u3656 \u3604 \u3657 \u3623 \u3618 \u3585 \u3633 \u3609 \u3629 \u3618 \u3656 \u3634 \u3591 \u3626 \u3591 \u3610 \u3626 \u3640 \u3586 ", breed: "pug" \},\
+                    \{ text: "\uc0\u3588 \u3623 \u3634 \u3617 \u3626 \u3633 \u3617 \u3614 \u3633 \u3609 \u3608 \u3660 \u3607 \u3637 \u3656 \u3617 \u3637 \u3607 \u3633 \u3657 \u3591 \u3619 \u3629 \u3618 \u3618 \u3636 \u3657 \u3617  \u3648 \u3626 \u3637 \u3618 \u3591 \u3627 \u3633 \u3623 \u3648 \u3619 \u3634 \u3632  \u3649 \u3621 \u3632 \u3585 \u3634 \u3619 \u3612 \u3592 \u3597 \u3616 \u3633 \u3618 \u3652 \u3611 \u3604 \u3657 \u3623 \u3618 \u3585 \u3633 \u3609 ", breed: "corgi" \},\
+                    \{ text: "\uc0\u3588 \u3623 \u3634 \u3617 \u3619 \u3633 \u3585 \u3607 \u3637 \u3656 \u3648 \u3588 \u3634 \u3619 \u3614 \u3626 \u3648 \u3611 \u3595 \u3586 \u3629 \u3591 \u3585 \u3633 \u3609 \u3649 \u3621 \u3632 \u3585 \u3633 \u3609  \u3617 \u3633 \u3656 \u3609 \u3588 \u3591  \u3649 \u3621 \u3632 \u3595 \u3639 \u3656 \u3629 \u3626 \u3633 \u3605 \u3618 \u3660 \u3618 \u3634 \u3623 \u3609 \u3634 \u3609 ", breed: "shiba" \}\
+                ]\
+            \}\
+        ];\
+\
+        // Dog Breed Definitions Data with 99.99% Matching Hand-Drawn Doodle SVGs (@2Bf STUDIO Style)\
+        const dogBreeds = \{\
+            golden: \{\
+                name: "\uc0\u3650 \u3585 \u3621 \u3648 \u3604 \u3657 \u3609  \u3619 \u3637 \u3607 \u3619 \u3637 \u3615 \u3648 \u3623 \u3629 \u3619 \u3660  (Golden Retriever)",\
+                icon: "\uc0\u55358 \u56750 ",\
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full">\
+                    <!-- Fluffy Golden Doodle Pup in Bear-like Hood Style -->\
+                    <!-- Background pastel glow -->\
+                    <circle cx="50" cy="50" r="44" fill="#FFFDF8"/>\
+                    <!-- Floppy Golden Ears -->\
+                    <path d="M 18 36 C 8 42, 12 70, 26 62 C 28 50, 24 38, 18 36 Z" fill="#F5C77E" stroke="#332A29" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>\
+                    <path d="M 82 36 C 92 42, 88 70, 74 62 C 72 50, 76 38, 82 36 Z" fill="#F5C77E" stroke="#332A29" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>\
+                    <!-- Main Fluffy Head -->\
+                    <circle cx="50" cy="48" r="28" fill="#FFF6E5" stroke="#332A29" stroke-width="3.5"/>\
+                    <!-- Warm Golden Head Patch -->\
+                    <path d="M 32 34 C 40 24, 60 24, 68 34 C 64 26, 36 26, 32 34 Z" fill="#F5C77E" stroke="#332A29" stroke-width="2.5"/>\
+                    <!-- Cute Face Dots -->\
+                    <circle cx="39" cy="46" r="3.2" fill="#332A29"/>\
+                    <circle cx="61" cy="46" r="3.2" fill="#332A29"/>\
+                    <circle cx="40.2" cy="44.8" r="1" fill="#FFFFFF"/>\
+                    <circle cx="62.2" cy="44.8" r="1" fill="#FFFFFF"/>\
+                    <!-- Cute Doodle Muzzle & Nose -->\
+                    <ellipse cx="50" cy="54" rx="9" ry="6.5" fill="#FFFFFF" stroke="#332A29" stroke-width="2.2"/>\
+                    <ellipse cx="50" cy="51.5" rx="3.8" ry="2.6" fill="#332A29"/>\
+                    <!-- Happy Tongue -->\
+                    <path d="M 46 56 Q 50 61 54 56" stroke="#332A29" stroke-width="2" fill="none" stroke-linecap="round"/>\
+                    <path d="M 47 57 Q 50 65 53 57 Z" fill="#FF8B94" stroke="#332A29" stroke-width="1.8"/>\
+                    <!-- Soft Cheeks -->\
+                    <ellipse cx="32" cy="52" rx="4.5" ry="3" fill="#FFB7B2" opacity="0.85"/>\
+                    <ellipse cx="68" cy="52" rx="4.5" ry="3" fill="#FFB7B2" opacity="0.85"/>\
+                    <!-- Pastel Flower Accessory on Ear -->\
+                    <g transform="translate(68, 26)">\
+                        <circle cx="0" cy="0" r="4.5" fill="#FFE8A3" stroke="#332A29" stroke-width="2"/>\
+                        <circle cx="0" cy="0" r="1.8" fill="#FFB7B2"/>\
+                    </g>\
+                </svg>`,\
+                quote: "\uc0\u3629 \u3610 \u3629 \u3640 \u3656 \u3609 \u3648 \u3627 \u3617 \u3639 \u3629 \u3609 \u3649 \u3604 \u3604 \u3618 \u3634 \u3617 \u3648 \u3594 \u3657 \u3634  \u3614 \u3619 \u3657 \u3629 \u3617 \u3648 \u3611 \u3655 \u3609  Safe Zone \u3651 \u3627 \u3657 \u3648 \u3608 \u3629 \u3648 \u3626 \u3617 \u3629 ",\
+                relationshipStyle: "\uc0\u3588 \u3640 \u3603 \u3648 \u3611 \u3655 \u3609 \u3626 \u3634 \u3618 \u3626 \u3609 \u3633 \u3610 \u3626 \u3609 \u3640 \u3609 \u3649 \u3621 \u3632 \u3607 \u3640 \u3656 \u3617 \u3648 \u3607 \u3626 \u3640 \u3604 \u3627 \u3633 \u3623 \u3651 \u3592  \u3629 \u3610 \u3629 \u3640 \u3656 \u3609  \u3649 \u3626 \u3609 \u3604 \u3637  \u3649 \u3621 \u3632 \u3651 \u3626 \u3656 \u3651 \u3592 \u3588 \u3623 \u3634 \u3617 \u3619 \u3641 \u3657 \u3626 \u3638 \u3585 \u3586 \u3629 \u3591 \u3588 \u3609 \u3619 \u3633 \u3585 \u3617 \u3634 \u3585  \u3594 \u3629 \u3610 \u3604 \u3641 \u3649 \u3621 \u3649 \u3621 \u3632 \u3588 \u3629 \u3618 \u3626 \u3656 \u3591 \u3614 \u3621 \u3633 \u3591 \u3610 \u3623 \u3585 \u3651 \u3627 \u3657 \u3649 \u3615 \u3609  \u3618 \u3636 \u3657 \u3617 \u3591 \u3656 \u3634 \u3618  \u3650 \u3621 \u3585 \u3626 \u3604 \u3651 \u3626  \u3651 \u3588 \u3619 \u3629 \u3618 \u3641 \u3656 \u3651 \u3585 \u3621 \u3657 \u3585 \u3655 \u3619 \u3641 \u3657 \u3626 \u3638 \u3585 \u3611 \u3621 \u3629 \u3604 \u3616 \u3633 \u3618 ",\
+                problemHandling: "\uc0\u3648 \u3617 \u3639 \u3656 \u3629 \u3648 \u3585 \u3636 \u3604 \u3588 \u3623 \u3634 \u3617 \u3586 \u3633 \u3604 \u3649 \u3618 \u3657 \u3591  \u3588 \u3640 \u3603 \u3617 \u3633 \u3585 \u3648 \u3611 \u3655 \u3609 \u3613 \u3656 \u3634 \u3618 \u3618 \u3629 \u3617 \u3606 \u3629 \u3618 \u3627 \u3619 \u3639 \u3629 \u3614 \u3618 \u3634 \u3618 \u3634 \u3617 \u3611 \u3619 \u3632 \u3609 \u3637 \u3611 \u3619 \u3632 \u3609 \u3629 \u3617 \u3585 \u3656 \u3629 \u3609 \u3648 \u3626 \u3617 \u3629  \u3648 \u3614 \u3639 \u3656 \u3629 \u3619 \u3633 \u3585 \u3625 \u3634 \u3588 \u3623 \u3634 \u3617 \u3626 \u3633 \u3617 \u3614 \u3633 \u3609 \u3608 \u3660  \u3652 \u3617 \u3656 \u3594 \u3629 \u3610 \u3585 \u3634 \u3619 \u3607 \u3632 \u3648 \u3621 \u3634 \u3632 \u3619 \u3640 \u3609 \u3649 \u3619 \u3591  \u3649 \u3605 \u3656 \u3629 \u3634 \u3592 \u3648 \u3612 \u3621 \u3629 \u3648 \u3585 \u3655 \u3610 \u3588 \u3623 \u3634 \u3617 \u3648 \u3626 \u3637 \u3618 \u3651 \u3592 \u3652 \u3623 \u3657 \u3588 \u3609 \u3648 \u3604 \u3637 \u3618 \u3623 ",\
+                pros: "\uc0\u3651 \u3592 \u3604 \u3637  \u3629 \u3610 \u3629 \u3640 \u3656 \u3609  \u3595 \u3639 \u3656 \u3629 \u3626 \u3633 \u3605 \u3618 \u3660  \u3651 \u3627 \u3657 \u3629 \u3616 \u3633 \u3618 \u3648 \u3585 \u3656 \u3591  \u3648 \u3611 \u3655 \u3609 \u3612 \u3641 \u3657 \u3615 \u3633 \u3591 \u3607 \u3637 \u3656 \u3604 \u3637 \u3648 \u3618 \u3637 \u3656 \u3618 \u3617 ",\
+                cons: "\uc0\u3610 \u3634 \u3591 \u3588 \u3619 \u3633 \u3657 \u3591 \u3651 \u3592 \u3604 \u3637 \u3648 \u3585 \u3636 \u3609 \u3652 \u3611 \u3592 \u3609 \u3621 \u3639 \u3617 \u3649 \u3588 \u3619 \u3660 \u3605 \u3633 \u3623 \u3648 \u3629 \u3591  \u3627 \u3619 \u3639 \u3629 \u3618 \u3629 \u3617 \u3648 \u3611 \u3621 \u3637 \u3656 \u3618 \u3609 \u3605 \u3633 \u3623 \u3648 \u3629 \u3591 \u3617 \u3634 \u3585 \u3648 \u3585 \u3636 \u3609 \u3652 \u3611 ",\
+                compatibleDog: "\uc0\u3609 \u3657 \u3629 \u3591 \u3627 \u3617 \u3634 \u3614 \u3640 \u3604 \u3648 \u3604 \u3636 \u3657 \u3621  \u3627 \u3619 \u3639 \u3629  \u3594 \u3636 \u3610 \u3632  (\u3648 \u3605 \u3636 \u3617 \u3648 \u3605 \u3655 \u3617 \u3588 \u3623 \u3634 \u3617 \u3629 \u3610 \u3629 \u3640 \u3656 \u3609 \u3649 \u3621 \u3632 \u3626 \u3619 \u3657 \u3634 \u3591 \u3619 \u3629 \u3618 \u3618 \u3636 \u3657 \u3617 \u3651 \u3627 \u3657 \u3585 \u3633 \u3609 \u3649 \u3621 \u3632 \u3585 \u3633 \u3609 \u3652 \u3604 \u3657 \u3629 \u3618 \u3656 \u3634 \u3591 \u3626 \u3617 \u3610 \u3641 \u3619 \u3603 \u3660 \u3649 \u3610 \u3610 )",\
+                compatibleCat: "\uc0\u3649 \u3617 \u3623 \u3649 \u3619 \u3655 \u3585 \u3604 \u3629 \u3621 \u3621 \u3660 \u3609 \u3640 \u3656 \u3617 \u3615 \u3641  (Ragdoll Cat) \'97 \u3649 \u3617 \u3623 \u3629 \u3657 \u3629 \u3609 \u3586 \u3637 \u3657 \u3648 \u3585 \u3619 \u3591 \u3651 \u3592  \u3594 \u3629 \u3610 \u3595 \u3640 \u3585 \u3605 \u3633 \u3585  \u3621 \u3632 \u3621 \u3634 \u3618 \u3627 \u3633 \u3623 \u3651 \u3592 \u3650 \u3585 \u3621 \u3648 \u3604 \u3657 \u3609 \u3626 \u3634 \u3618 \u3648 \u3611 \u3618 \u3660 \u3652 \u3604 \u3657 \u3626 \u3609 \u3636 \u3607 !",\
+                warmText: "\uc0\u3588 \u3623 \u3634 \u3617 \u3619 \u3633 \u3585 \u3607 \u3637 \u3656 \u3649 \u3626 \u3609 \u3610 \u3619 \u3636 \u3626 \u3640 \u3607 \u3608 \u3636 \u3660 \u3586 \u3629 \u3591 \u3588 \u3640 \u3603 \u3588 \u3639 \u3629 \u3626 \u3636 \u3656 \u3591 \u3607 \u3637 \u3656 \u3591 \u3604 \u3591 \u3634 \u3617 \u3617 \u3634 \u3585 \u3609 \u3632  \{name\} \u3649 \u3605 \u3656 \u3629 \u3618 \u3656 \u3634 \u3621 \u3639 \u3617 \u3648 \u3623 \u3657 \u3609 \u3626 \u3648 \u3611 \u3595 \u3651 \u3627 \u3657 \u3605 \u3633 \u3623 \u3648 \u3629 \u3591 \u3652 \u3604 \u3657 \u3614 \u3633 \u3585 \u3649 \u3621 \u3632 \u3619 \u3633 \u3610 \u3588 \u3623 \u3634 \u3617 \u3619 \u3633 \u3585 \u3585 \u3621 \u3633 \u3610 \u3617 \u3634 \u3610 \u3657 \u3634 \u3591 \u3609 \u3632 \u3650 \u3630 \u3656 \u3591 !"\
+            \},\
+            poodle: \{\
+                name: "\uc0\u3614 \u3640 \u3604 \u3648 \u3604 \u3636 \u3657 \u3621  / \u3607 \u3629 \u3618 \u3614 \u3640 \u3604 \u3648 \u3604 \u3636 \u3657 \u3621  (Poodle)",\
+                icon: "\uc0\u55357 \u56361 ",\
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full">\
+                    <!-- Fluffy White Poodle in Cute Pink Bonnet (Reference Style 2) -->\
+                    <circle cx="50" cy="50" r="44" fill="#FFFBF5"/>\
+                    \
+                    <!-- Pink Knitted Bonnet (Outer Frame) -->\
+                    <path d="M 22 48 C 18 25, 35 15, 50 15 C 65 15, 82 25, 78 48 C 80 66, 68 76, 50 76 C 32 76, 20 66, 22 48 Z" fill="#F6C1D0" stroke="#332A29" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>\
+                    <!-- Bonnet Pompom on Top -->\
+                    <circle cx="50" cy="12" r="6" fill="#FFFFFF" stroke="#332A29" stroke-width="2.5"/>\
+\
+                    <!-- Face Cutout & Fluffy Curly White Fur -->\
+                    <path d="M 31 48 C 29 34, 38 26, 50 26 C 62 26, 71 34, 69 48 C 71 60, 62 67, 50 67 C 38 67, 29 60, 31 48 Z" fill="#FFFFFF" stroke="#332A29" stroke-width="3" stroke-linecap="round"/>\
+\
+                    <!-- Poodle Puffy Ears outside bonnet -->\
+                    <circle cx="21" cy="52" r="9" fill="#FFFFFF" stroke="#332A29" stroke-width="2.8"/>\
+                    <circle cx="79" cy="52" r="9" fill="#FFFFFF" stroke="#332A29" stroke-width="2.8"/>\
+\
+                    <!-- Cute Bonnet Hanging Strings with Rings -->\
+                    <path d="M 33 68 C 28 75, 27 82, 30 86" stroke="#332A29" stroke-width="2.5" fill="none" stroke-linecap="round"/>\
+                    <circle cx="30" cy="87" r="3" fill="#F6C1D0" stroke="#332A29" stroke-width="2"/>\
+                    <path d="M 67 68 C 72 75, 73 82, 70 86" stroke="#332A29" stroke-width="2.5" fill="none" stroke-linecap="round"/>\
+                    <circle cx="70" cy="87" r="3" fill="#F6C1D0" stroke="#332A29" stroke-width="2"/>\
+\
+                    <!-- Cute Doodle Face -->\
+                    <circle cx="41" cy="46" r="3" fill="#332A29"/>\
+                    <circle cx="59" cy="46" r="3" fill="#332A29"/>\
+                    <ellipse cx="50" cy="51" rx="3.5" ry="2.5" fill="#332A29"/>\
+                    <path d="M 47 56 Q 50 58 53 56" stroke="#332A29" stroke-width="2" fill="none" stroke-linecap="round"/>\
+\
+                    <!-- Soft Cheeks -->\
+                    <ellipse cx="36" cy="53" rx="4" ry="2.8" fill="#FFAAA6" opacity="0.85"/>\
+                    <ellipse cx="64" cy="53" rx="4" ry="2.8" fill="#FFAAA6" opacity="0.85"/>\
+                </svg>`,\
+                quote: "\uc0\u3593 \u3621 \u3634 \u3604  \u3626 \u3604 \u3651 \u3626  \u3594 \u3656 \u3634 \u3591 \u3626 \u3633 \u3591 \u3648 \u3585 \u3605  \u3649 \u3621 \u3632 \u3605 \u3657 \u3629 \u3591 \u3585 \u3634 \u3619 \u3588 \u3623 \u3634 \u3617 \u3619 \u3633 \u3585 \u3607 \u3637 \u3656 \u3626 \u3617 \u3656 \u3635 \u3648 \u3626 \u3617 \u3629 ",\
+                relationshipStyle: "\uc0\u3588 \u3640 \u3603 \u3648 \u3611 \u3655 \u3609 \u3588 \u3609 \u3651 \u3626 \u3656 \u3651 \u3592 \u3619 \u3634 \u3618 \u3621 \u3632 \u3648 \u3629 \u3637 \u3618 \u3604 \u3648 \u3621 \u3655 \u3585 \u3654  \u3609 \u3657 \u3629 \u3618 \u3654  \u3593 \u3621 \u3634 \u3604  \u3594 \u3656 \u3634 \u3591 \u3614 \u3641 \u3604  \u3594 \u3656 \u3634 \u3591 \u3629 \u3657 \u3629 \u3609  \u3649 \u3621 \u3632 \u3609 \u3656 \u3634 \u3619 \u3633 \u3585 \u3617 \u3634 \u3585  \u3588 \u3640 \u3603 \u3619 \u3641 \u3657 \u3623 \u3656 \u3634 \u3607 \u3635 \u3629 \u3618 \u3656 \u3634 \u3591 \u3652 \u3619 \u3651 \u3627 \u3657 \u3649 \u3615 \u3609 \u3627 \u3621 \u3591 \u3619 \u3633 \u3585  \u3649 \u3605 \u3656 \u3629 \u3634 \u3592 \u3592 \u3632 \u3617 \u3637 \u3617 \u3640 \u3617 \u3605 \u3636 \u3604 \u3626 \u3585 \u3636 \u3609 \u3594 \u3636 \u3614 \u3649 \u3621 \u3632 \u3586 \u3637 \u3657 \u3591 \u3629 \u3609 \u3629 \u3618 \u3641 \u3656 \u3610 \u3657 \u3634 \u3591 ",\
+                problemHandling: "\uc0\u3648 \u3623 \u3621 \u3634 \u3607 \u3632 \u3648 \u3621 \u3634 \u3632 \u3585 \u3633 \u3609  \u3588 \u3640 \u3603 \u3605 \u3657 \u3629 \u3591 \u3585 \u3634 \u3619 \u3585 \u3634 \u3619 \u3614 \u3641 \u3604 \u3588 \u3640 \u3618 \u3607 \u3637 \u3656 \u3651 \u3594 \u3657 \u3648 \u3627 \u3605 \u3640 \u3612 \u3621 \u3649 \u3621 \u3632 \u3588 \u3635 \u3629 \u3608 \u3636 \u3610 \u3634 \u3618 \u3607 \u3637 \u3656 \u3594 \u3633 \u3604 \u3648 \u3592 \u3609  \u3652 \u3617 \u3656 \u3594 \u3629 \u3610 \u3585 \u3634 \u3619 \u3648 \u3591 \u3637 \u3618 \u3610 \u3651 \u3626 \u3656  \u3627 \u3634 \u3585 \u3649 \u3615 \u3609 \u3591 \u3657 \u3629 \u3604 \u3657 \u3623 \u3618 \u3588 \u3635 \u3627 \u3623 \u3634 \u3609 \u3654  \u3627 \u3619 \u3639 \u3629 \u3588 \u3623 \u3634 \u3617 \u3605 \u3633 \u3657 \u3591 \u3651 \u3592  \u3588 \u3640 \u3603 \u3585 \u3655 \u3614 \u3619 \u3657 \u3629 \u3617 \u3592 \u3632 \u3627 \u3634 \u3618 \u3591 \u3629 \u3609 \u3607 \u3633 \u3609 \u3607 \u3637 ",\
+                pros: "\uc0\u3594 \u3656 \u3634 \u3591 \u3648 \u3629 \u3634 \u3629 \u3585 \u3648 \u3629 \u3634 \u3651 \u3592  \u3593 \u3621 \u3634 \u3604  \u3648 \u3619 \u3637 \u3618 \u3609 \u3619 \u3641 \u3657 \u3588 \u3623 \u3634 \u3617 \u3594 \u3629 \u3610 \u3586 \u3629 \u3591 \u3649 \u3615 \u3609 \u3652 \u3604 \u3657 \u3652 \u3623  \u3652 \u3617 \u3656 \u3609 \u3656 \u3634 \u3648 \u3610 \u3639 \u3656 \u3629 ",\
+                cons: "\uc0\u3588 \u3636 \u3604 \u3617 \u3634 \u3585  \u3594 \u3656 \u3634 \u3591 \u3626 \u3633 \u3591 \u3648 \u3585 \u3605 \u3648 \u3585 \u3636 \u3609 \u3652 \u3611 \u3592 \u3609 \u3648 \u3585 \u3655 \u3610 \u3617 \u3634 \u3609 \u3657 \u3629 \u3618 \u3651 \u3592 \u3588 \u3609 \u3648 \u3604 \u3637 \u3618 \u3623 \u3652 \u3604 \u3657 \u3591 \u3656 \u3634 \u3618 ",\
+                compatibleDog: "\uc0\u3609 \u3657 \u3629 \u3591 \u3627 \u3617 \u3634 \u3650 \u3585 \u3621 \u3648 \u3604 \u3657 \u3609  \u3627 \u3619 \u3639 \u3629  \u3621 \u3634 \u3610 \u3619 \u3634 \u3604 \u3629 \u3619 \u3660  (\u3588 \u3629 \u3618 \u3605 \u3634 \u3617 \u3651 \u3592  \u3650 \u3629 \u3610 \u3629 \u3640 \u3656 \u3609  \u3649 \u3621 \u3632 \u3648 \u3611 \u3655 \u3609 \u3648 \u3595 \u3615 \u3650 \u3595 \u3609 \u3588 \u3629 \u3618 \u3591 \u3657 \u3629 \u3614 \u3640 \u3604 \u3648 \u3604 \u3636 \u3657 \u3621 \u3652 \u3604 \u3657 \u3605 \u3621 \u3629 \u3604 )",\
+                compatibleCat: "\uc0\u3649 \u3617 \u3623 \u3626 \u3657 \u3617 \u3595 \u3640 \u3585 \u3595 \u3609 \u3586 \u3637 \u3657 \u3629 \u3657 \u3629 \u3609  (Orange Tabby Cat) \'97 \u3614 \u3621 \u3633 \u3591 \u3591 \u3634 \u3609 \u3648 \u3618 \u3629 \u3632  \u3594 \u3656 \u3634 \u3591 \u3588 \u3640 \u3618 \u3614 \u3619 \u3657 \u3629 \u3617 \u3629 \u3657 \u3629 \u3609 \u3652 \u3611 \u3604 \u3657 \u3623 \u3618 \u3585 \u3633 \u3609 \u3652 \u3604 \u3657 \u3626 \u3609 \u3640 \u3585 \u3626 \u3609 \u3634 \u3609 !",\
+                warmText: "\uc0\u3588 \u3623 \u3634 \u3617 \u3651 \u3626 \u3656 \u3651 \u3592 \u3649 \u3621 \u3632 \u3594 \u3656 \u3634 \u3591 \u3629 \u3657 \u3629 \u3609 \u3586 \u3629 \u3591 \u3588 \u3640 \u3603 \u3648 \u3611 \u3655 \u3609 \u3648 \u3626 \u3609 \u3656 \u3627 \u3660 \u3607 \u3637 \u3656 \u3651 \u3588 \u3619 \u3585 \u3655 \u3621 \u3639 \u3617 \u3652 \u3617 \u3656 \u3621 \u3591 \u3609 \u3632  \{name\} \u3617 \u3633 \u3656 \u3609 \u3651 \u3592 \u3651 \u3609 \u3605 \u3633 \u3623 \u3648 \u3629 \u3591 \u3649 \u3621 \u3632 \u3648 \u3594 \u3639 \u3656 \u3629 \u3617 \u3633 \u3656 \u3609 \u3651 \u3609 \u3619 \u3633 \u3585 \u3609 \u3632 !"\
+            \},\
+            corgi: \{\
+                name: "\uc0\u3588 \u3629 \u3619 \u3660 \u3585 \u3637 \u3657  (Corgi)",\
+                icon: "\uc0\u55357 \u56374 ",\
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full">\
+                    <!-- Fluffy White Pup in Toast Slice Costume (Reference Style 3) -->\
+                    <circle cx="50" cy="50" r="44" fill="#FFFDF5"/>\
+                    \
+                    <!-- Toast Bread Slice Frame -->\
+                    <!-- Outer Crust -->\
+                    <path d="M 25 32 C 25 18, 40 16, 50 16 C 60 16, 75 18, 75 32 C 82 38, 80 72, 75 76 C 66 80, 34 80, 25 76 C 20 72, 18 38, 25 32 Z" fill="#D6A874" stroke="#332A29" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>\
+                    <!-- Inner Soft Bread Surface -->\
+                    <path d="M 30 35 C 30 24, 42 22, 50 22 C 58 22, 70 24, 70 35 C 75 42, 74 68, 70 71 C 62 74, 38 74, 30 71 C 26 68, 25 42, 30 35 Z" fill="#FFF1D6" stroke="#332A29" stroke-width="2.2" stroke-linejoin="round"/>\
+\
+                    <!-- Corgi Big Upright Ears peeking behind toast -->\
+                    <path d="M 22 28 C 14 8, 36 12, 34 30 Z" fill="#E89B51" stroke="#332A29" stroke-width="3" stroke-linecap="round"/>\
+                    <path d="M 78 28 C 86 8, 64 12, 66 30 Z" fill="#E89B51" stroke="#332A29" stroke-width="3" stroke-linecap="round"/>\
+\
+                    <!-- White Pup Face Inside Toast Hole -->\
+                    <circle cx="50" cy="49" r="21" fill="#FFFFFF" stroke="#332A29" stroke-width="2.8"/>\
+\
+                    <!-- Face Details -->\
+                    <circle cx="41" cy="46" r="3" fill="#332A29"/>\
+                    <circle cx="59" cy="46" r="3" fill="#332A29"/>\
+                    <ellipse cx="50" cy="51" rx="3.5" ry="2.5" fill="#332A29"/>\
+                    <!-- Smile & Tongue -->\
+                    <path d="M 46 55 Q 50 60 54 55 Z" fill="#FF8B94" stroke="#332A29" stroke-width="1.8"/>\
+\
+                    <!-- Cheeks -->\
+                    <circle cx="35" cy="52" r="3.5" fill="#FFB7B2" opacity="0.85"/>\
+                    <circle cx="65" cy="52" r="3.5" fill="#FFB7B2" opacity="0.85"/>\
+                </svg>`,\
+                quote: "\uc0\u3626 \u3604 \u3651 \u3626  \u3595 \u3640 \u3585 \u3595 \u3609  \u3619 \u3656 \u3634 \u3648 \u3619 \u3636 \u3591  \u3648 \u3605 \u3636 \u3617 \u3619 \u3629 \u3618 \u3618 \u3636 \u3657 \u3617 \u3651 \u3627 \u3657 \u3588 \u3623 \u3634 \u3617 \u3619 \u3633 \u3585 \u3652 \u3604 \u3657 \u3607 \u3640 \u3585 \u3623 \u3633 \u3609 ",\
+                relationshipStyle: "\uc0\u3588 \u3640 \u3603 \u3588 \u3639 \u3629 \u3586 \u3623 \u3604 \u3623 \u3636 \u3605 \u3634 \u3617 \u3636 \u3609 \u3611 \u3619 \u3632 \u3592 \u3635 \u3588 \u3623 \u3634 \u3617 \u3626 \u3633 \u3617 \u3614 \u3633 \u3609 \u3608 \u3660 ! \u3617 \u3637 \u3614 \u3621 \u3633 \u3591 \u3591 \u3634 \u3609 \u3626 \u3641 \u3591  \u3594 \u3629 \u3610 \u3594 \u3623 \u3609 \u3649 \u3615 \u3609 \u3652 \u3611 \u3607 \u3635 \u3585 \u3636 \u3592 \u3585 \u3619 \u3619 \u3617 \u3626 \u3609 \u3640 \u3585 \u3654  \u3588 \u3640 \u3618 \u3648 \u3585 \u3656 \u3591  \u3586 \u3637 \u3657 \u3648 \u3621 \u3656 \u3609  \u3649 \u3605 \u3656 \u3617 \u3640 \u3617 \u3592 \u3619 \u3636 \u3591 \u3592 \u3633 \u3591 \u3585 \u3655 \u3617 \u3637 \u3588 \u3623 \u3634 \u3617 \u3604 \u3639 \u3657 \u3629 \u3649 \u3621 \u3632 \u3619 \u3633 \u3585 \u3648 \u3604 \u3637 \u3618 \u3623 \u3651 \u3592 \u3648 \u3604 \u3637 \u3618 \u3623 \u3617 \u3634 \u3585 ",\
+                problemHandling: "\uc0\u3648 \u3617 \u3639 \u3656 \u3629 \u3648 \u3592 \u3629 \u3611 \u3633 \u3597 \u3627 \u3634  \u3588 \u3640 \u3603 \u3592 \u3632 \u3617 \u3637 \u3588 \u3623 \u3634 \u3617 \u3604 \u3639 \u3657 \u3629 \u3648 \u3591 \u3637 \u3618 \u3610 \u3651 \u3609 \u3605 \u3629 \u3609 \u3649 \u3619 \u3585  \u3649 \u3605 \u3656 \u3606 \u3657 \u3634 \u3609 \u3633 \u3656 \u3591 \u3588 \u3640 \u3618 \u3585 \u3633 \u3609 \u3604 \u3637 \u3654  \u3611 \u3619 \u3633 \u3610 \u3588 \u3623 \u3634 \u3617 \u3648 \u3586 \u3657 \u3634 \u3651 \u3592 \u3604 \u3657 \u3623 \u3618 \u3607 \u3656 \u3634 \u3607 \u3637 \u3626 \u3610 \u3634 \u3618 \u3654  \u3588 \u3640 \u3603 \u3614 \u3619 \u3657 \u3629 \u3617 \u3611 \u3619 \u3633 \u3610 \u3605 \u3633 \u3623 \u3649 \u3621 \u3632 \u3585 \u3657 \u3634 \u3623 \u3612 \u3656 \u3634 \u3609 \u3617 \u3633 \u3609 \u3652 \u3611 \u3614 \u3619 \u3657 \u3629 \u3617 \u3585 \u3633 \u3609 ",\
+                pros: "\uc0\u3626 \u3619 \u3657 \u3634 \u3591 \u3619 \u3629 \u3618 \u3618 \u3636 \u3657 \u3617 \u3648 \u3585 \u3656 \u3591  \u3592 \u3619 \u3636 \u3591 \u3651 \u3592  \u3626 \u3609 \u3640 \u3585 \u3626 \u3609 \u3634 \u3609  \u3652 \u3617 \u3656 \u3607 \u3635 \u3651 \u3627 \u3657 \u3588 \u3623 \u3634 \u3617 \u3626 \u3633 \u3617 \u3614 \u3633 \u3609 \u3608 \u3660 \u3609 \u3656 \u3634 \u3648 \u3610 \u3639 \u3656 \u3629 ",\
+                cons: "\uc0\u3610 \u3634 \u3591 \u3588 \u3619 \u3633 \u3657 \u3591 \u3627 \u3633 \u3623 \u3604 \u3639 \u3657 \u3629  \u3648 \u3629 \u3634 \u3649 \u3605 \u3656 \u3609 \u3657 \u3635 \u3648 \u3626 \u3637 \u3618 \u3591 \u3605 \u3633 \u3623 \u3648 \u3629 \u3591 \u3594 \u3633 \u3656 \u3623 \u3588 \u3619 \u3634 \u3623 \u3648 \u3623 \u3621 \u3634 \u3629 \u3634 \u3619 \u3617 \u3603 \u3660 \u3586 \u3638 \u3657 \u3609 ",\
+                compatibleDog: "\uc0\u3609 \u3657 \u3629 \u3591 \u3627 \u3617 \u3634 \u3652 \u3595 \u3610 \u3637 \u3648 \u3619 \u3637 \u3618 \u3609  \u3630 \u3633 \u3626 \u3585 \u3637  \u3627 \u3619 \u3639 \u3629  \u3588 \u3629 \u3619 \u3660 \u3585 \u3637 \u3657  (\u3626 \u3634 \u3618 \u3605 \u3621 \u3585 \u3621 \u3640 \u3618 \u3585 \u3636 \u3592 \u3585 \u3619 \u3619 \u3617  \u3614 \u3619 \u3657 \u3629 \u3617 \u3626 \u3609 \u3640 \u3585 \u3652 \u3611 \u3604 \u3657 \u3623 \u3618 \u3585 \u3633 \u3609 \u3652 \u3617 \u3656 \u3617 \u3637 \u3648 \u3610 \u3639 \u3656 \u3629 )",\
+                compatibleCat: "\uc0\u3649 \u3617 \u3623 \u3610 \u3619 \u3636 \u3605 \u3636 \u3594  \u3594 \u3655 \u3629 \u3605 \u3649 \u3630 \u3619 \u3660  (British Shorthair) \'97 \u3649 \u3617 \u3623 \u3626 \u3634 \u3618 \u3594 \u3636 \u3621 \u3609 \u3636 \u3656 \u3591 \u3654  \u3607 \u3637 \u3656 \u3588 \u3629 \u3618 \u3617 \u3629 \u3591 \u3604 \u3641 \u3588 \u3629 \u3619 \u3660 \u3585 \u3637 \u3657 \u3611 \u3621 \u3656 \u3629 \u3618 \u3614 \u3621 \u3633 \u3591 \u3629 \u3618 \u3656 \u3634 \u3591 \u3648 \u3629 \u3655 \u3609 \u3604 \u3641 !",\
+                warmText: "\uc0\u3614 \u3621 \u3633 \u3591 \u3591 \u3634 \u3609 \u3588 \u3623 \u3634 \u3617 \u3626 \u3640 \u3586 \u3586 \u3629 \u3591 \u3588 \u3640 \u3603 \u3617 \u3637 \u3588 \u3656 \u3634 \u3617 \u3634 \u3585 \u3609 \u3632  \{name\} \u3619 \u3629 \u3618 \u3618 \u3636 \u3657 \u3617 \u3586 \u3629 \u3591 \u3588 \u3640 \u3603 \u3588 \u3639 \u3629 \u3626 \u3636 \u3656 \u3591 \u3607 \u3637 \u3656 \u3607 \u3635 \u3651 \u3627 \u3657 \u3588 \u3609 \u3586 \u3657 \u3634 \u3591 \u3654  \u3605 \u3585 \u3627 \u3621 \u3640 \u3617 \u3619 \u3633 \u3585 \u3595 \u3657 \u3635 \u3654  \u3607 \u3640 \u3585 \u3623 \u3633 \u3609 \u3648 \u3621 \u3618 !"\
+            \},\
+            shiba: \{\
+                name: "\uc0\u3594 \u3636 \u3610 \u3632  \u3629 \u3636 \u3609 \u3640  (Shiba Inu)",\
+                icon: "\uc0\u55357 \u56341 ",\
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full">\
+                    <!-- Fluffy White Pup wearing Earmuffs & Scarf (Reference Style 4) -->\
+                    <circle cx="50" cy="50" r="44" fill="#FFFDF5"/>\
+                    \
+                    <!-- Earmuff Headband -->\
+                    <path d="M 28 32 C 34 16, 66 16, 72 32" fill="none" stroke="#332A29" stroke-width="3.2" stroke-linecap="round"/>\
+                    <!-- Sage Green Earmuffs -->\
+                    <circle cx="26" cy="38" r="9" fill="#B2C9AB" stroke="#332A29" stroke-width="3"/>\
+                    <circle cx="74" cy="38" r="9" fill="#B2C9AB" stroke="#332A29" stroke-width="3"/>\
+\
+                    <!-- Fluffy White Shiba Head -->\
+                    <circle cx="50" cy="48" r="25" fill="#FFFFFF" stroke="#332A29" stroke-width="3.2"/>\
+\
+                    <!-- Soft Orange Shiba Eyebrow / Ear accents -->\
+                    <polygon points="30,34 26,18 40,28" fill="#E89B51" stroke="#332A29" stroke-width="2.5" stroke-linejoin="round"/>\
+                    <polygon points="70,34 74,18 60,28" fill="#E89B51" stroke="#332A29" stroke-width="2.5" stroke-linejoin="round"/>\
+                    <circle cx="40" cy="38" r="2.5" fill="#FFE8A3"/>\
+                    <circle cx="60" cy="38" r="2.5" fill="#FFE8A3"/>\
+\
+                    <!-- Cute Smirk / Eyes -->\
+                    <ellipse cx="40" cy="46" rx="2.8" ry="3.2" fill="#332A29"/>\
+                    <ellipse cx="60" cy="46" rx="2.8" ry="3.2" fill="#332A29"/>\
+                    <ellipse cx="50" cy="51" rx="3.5" ry="2.5" fill="#332A29"/>\
+                    <path d="M 46 56 Q 50 58 54 56" stroke="#332A29" stroke-width="2" fill="none" stroke-linecap="round"/>\
+\
+                    <!-- Cheeks -->\
+                    <ellipse cx="33" cy="52" rx="4" ry="2.8" fill="#FFB7B2" opacity="0.85"/>\
+                    <ellipse cx="67" cy="52" rx="4" ry="2.8" fill="#FFB7B2" opacity="0.85"/>\
+\
+                    <!-- Cute Pink Striped Scarf -->\
+                    <path d="M 32 66 C 36 60, 64 60, 68 66 C 64 73, 36 73, 32 66 Z" fill="#F6C1D0" stroke="#332A29" stroke-width="2.8" stroke-linejoin="round"/>\
+                    <path d="M 42 62 L 42 70" stroke="#FFFFFF" stroke-width="2"/>\
+                    <path d="M 58 62 L 58 70" stroke="#FFFFFF" stroke-width="2"/>\
+                </svg>`,\
+                quote: "\uc0\u3617 \u3637 \u3588 \u3623 \u3634 \u3617 \u3648 \u3611 \u3655 \u3609 \u3605 \u3633 \u3623 \u3648 \u3629 \u3591 \u3626 \u3641 \u3591  \u3611 \u3634 \u3585 \u3652 \u3617 \u3656 \u3605 \u3619 \u3591 \u3585 \u3633 \u3610 \u3651 \u3592  \u3649 \u3605 \u3656 \u3609 \u3636 \u3657 \u3623 \u3621 \u3655 \u3629 \u3585 \u3648 \u3614 \u3619 \u3634 \u3632 \u3619 \u3633 \u3585 \u3648 \u3608 \u3629 \u3588 \u3609 \u3648 \u3604 \u3637 \u3618 \u3623 ",\
+                relationshipStyle: "\uc0\u3588 \u3640 \u3603 \u3617 \u3637 \u3588 \u3623 \u3634 \u3617 \u3648 \u3611 \u3655 \u3609 \u3605 \u3633 \u3623 \u3586 \u3629 \u3591 \u3605 \u3633 \u3623 \u3648 \u3629 \u3591 \u3626 \u3641 \u3591  (Slightly Tsundere) \u3604 \u3641 \u3616 \u3634 \u3618 \u3609 \u3629 \u3585 \u3648 \u3627 \u3617 \u3639 \u3629 \u3609 \u3648 \u3618 \u3655 \u3609 \u3594 \u3634 \u3627 \u3619 \u3639 \u3629 \u3615 \u3629 \u3619 \u3660 \u3617 \u3648 \u3618 \u3629 \u3632  \u3649 \u3605 \u3656 \u3592 \u3619 \u3636 \u3591 \u3654  \u3649 \u3621 \u3657 \u3623 \u3619 \u3633 \u3585 \u3649 \u3615 \u3609 \u3617 \u3634 \u3585 \u3649 \u3621 \u3632 \u3617 \u3637 \u3588 \u3623 \u3634 \u3617 \u3595 \u3639 \u3656 \u3629 \u3626 \u3633 \u3605 \u3618 \u3660 \u3619 \u3632 \u3604 \u3633 \u3610 \u3626 \u3636 \u3610  \u3594 \u3629 \u3610 \u3649 \u3626 \u3604 \u3591 \u3588 \u3623 \u3634 \u3617 \u3619 \u3633 \u3585 \u3612 \u3656 \u3634 \u3609 \u3585 \u3634 \u3619 \u3585 \u3619 \u3632 \u3607 \u3635 \u3617 \u3634 \u3585 \u3585 \u3623 \u3656 \u3634 \u3588 \u3635 \u3614 \u3641 \u3604 ",\
+                problemHandling: "\uc0\u3648 \u3623 \u3621 \u3634 \u3607 \u3632 \u3648 \u3621 \u3634 \u3632  \u3588 \u3640 \u3603 \u3605 \u3657 \u3629 \u3591 \u3585 \u3634 \u3619 \u3614 \u3639 \u3657 \u3609 \u3607 \u3637 \u3656 \u3626 \u3656 \u3623 \u3609 \u3605 \u3633 \u3623 \u3648 \u3614 \u3639 \u3656 \u3629 \u3605 \u3633 \u3657 \u3591 \u3626 \u3605 \u3636 \u3585 \u3656 \u3629 \u3609  \u3652 \u3617 \u3656 \u3594 \u3629 \u3610 \u3585 \u3634 \u3619 \u3648 \u3595 \u3657 \u3634 \u3595 \u3637 \u3657 \u3607 \u3633 \u3609 \u3607 \u3637  \u3648 \u3617 \u3639 \u3656 \u3629 \u3629 \u3634 \u3619 \u3617 \u3603 \u3660 \u3648 \u3618 \u3655 \u3609 \u3621 \u3591 \u3649 \u3621 \u3657 \u3623 \u3606 \u3638 \u3591 \u3592 \u3632 \u3585 \u3621 \u3633 \u3610 \u3617 \u3634 \u3588 \u3640 \u3618 \u3604 \u3657 \u3623 \u3618 \u3648 \u3627 \u3605 \u3640 \u3612 \u3621 \u3629 \u3618 \u3656 \u3634 \u3591 \u3605 \u3619 \u3591 \u3652 \u3611 \u3605 \u3619 \u3591 \u3617 \u3634 ",\
+                pros: "\uc0\u3595 \u3639 \u3656 \u3629 \u3626 \u3633 \u3605 \u3618 \u3660 \u3617 \u3634 \u3585  \u3617 \u3637 \u3614 \u3639 \u3657 \u3609 \u3607 \u3637 \u3656 \u3626 \u3656 \u3623 \u3609 \u3605 \u3633 \u3623 \u3594 \u3633 \u3604 \u3648 \u3592 \u3609  \u3614 \u3638 \u3656 \u3591 \u3614 \u3634 \u3605 \u3633 \u3623 \u3648 \u3629 \u3591 \u3652 \u3604 \u3657  \u3652 \u3617 \u3656 \u3623 \u3640 \u3656 \u3609 \u3623 \u3634 \u3618 ",\
+                cons: "\uc0\u3649 \u3626 \u3604 \u3591 \u3588 \u3623 \u3634 \u3617 \u3619 \u3641 \u3657 \u3626 \u3638 \u3585 \u3652 \u3617 \u3656 \u3648 \u3585 \u3656 \u3591  \u3611 \u3634 \u3585 \u3649 \u3586 \u3655 \u3591  \u3607 \u3635 \u3651 \u3627 \u3657 \u3649 \u3615 \u3609 \u3629 \u3634 \u3592 \u3648 \u3586 \u3657 \u3634 \u3651 \u3592 \u3612 \u3636 \u3604 \u3623 \u3656 \u3634 \u3652 \u3617 \u3656 \u3649 \u3588 \u3619 \u3660 ",\
+                compatibleDog: "\uc0\u3609 \u3657 \u3629 \u3591 \u3627 \u3617 \u3634 \u3650 \u3585 \u3621 \u3648 \u3604 \u3657 \u3609  \u3627 \u3619 \u3639 \u3629  \u3614 \u3633 \u3658 \u3585  (\u3629 \u3610 \u3629 \u3640 \u3656 \u3609  \u3651 \u3592 \u3648 \u3618 \u3655 \u3609  \u3588 \u3629 \u3618 \u3607 \u3621 \u3634 \u3618 \u3585 \u3635 \u3649 \u3614 \u3591 \u3588 \u3623 \u3634 \u3617 \u3615 \u3629 \u3619 \u3660 \u3617 \u3648 \u3618 \u3629 \u3632 \u3586 \u3629 \u3591 \u3594 \u3636 \u3610 \u3632 \u3652 \u3604 \u3657 )",\
+                compatibleCat: "\uc0\u3649 \u3617 \u3623 \u3604 \u3635 \u3629 \u3636 \u3609 \u3604 \u3637 \u3657  (Black Cat) \'97 \u3617 \u3637 \u3626 \u3648 \u3611 \u3595 \u3626 \u3656 \u3623 \u3609 \u3605 \u3633 \u3623  \u3594 \u3636 \u3621 \u3648 \u3627 \u3617 \u3639 \u3629 \u3609 \u3585 \u3633 \u3609  \u3648 \u3586 \u3657 \u3634 \u3651 \u3592 \u3650 \u3604 \u3618 \u3652 \u3617 \u3656 \u3605 \u3657 \u3629 \u3591 \u3614 \u3641 \u3604 \u3648 \u3618 \u3629 \u3632 !",\
+                warmText: "\uc0\u3606 \u3638 \u3591 \u3588 \u3640 \u3603 \u3592 \u3632 \u3649 \u3626 \u3604 \u3591 \u3629 \u3629 \u3585 \u3652 \u3617 \u3656 \u3648 \u3585 \u3656 \u3591  \u3649 \u3605 \u3656 \u3627 \u3633 \u3623 \u3651 \u3592 \u3607 \u3637 \u3656 \u3617 \u3633 \u3656 \u3609 \u3588 \u3591 \u3586 \u3629 \u3591 \u3588 \u3640 \u3603 \u3649 \u3626 \u3609 \u3629 \u3610 \u3629 \u3640 \u3656 \u3609 \u3609 \u3632  \{name\} \u3621 \u3629 \u3591 \u3610 \u3629 \u3585 \u3619 \u3633 \u3585 \u3604 \u3657 \u3623 \u3618 \u3588 \u3635 \u3614 \u3641 \u3604 \u3604 \u3641 \u3610 \u3657 \u3634 \u3591  \u3649 \u3615 \u3609 \u3605 \u3657 \u3629 \u3591 \u3651 \u3592 \u3615 \u3641 \u3649 \u3609 \u3656 \u3654 !"\
+            \},\
+            husky: \{\
+                name: "\uc0\u3652 \u3595 \u3610 \u3637 \u3648 \u3619 \u3637 \u3618 \u3609  \u3630 \u3633 \u3626 \u3585 \u3637  (Siberian Husky)",\
+                icon: "\uc0\u55357 \u56378 ",\
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full">\
+                    <!-- Fluffy Husky Doodle in Cute Pastel Beanie -->\
+                    <circle cx="50" cy="50" r="44" fill="#FFFDF5"/>\
+                    \
+                    <!-- Pointed Husky Ears peeking out -->\
+                    <polygon points="26,36 20,16 38,26" fill="#7A8B9E" stroke="#332A29" stroke-width="3" stroke-linejoin="round"/>\
+                    <polygon points="74,36 80,16 62,26" fill="#7A8B9E" stroke="#332A29" stroke-width="3" stroke-linejoin="round"/>\
+\
+                    <!-- Fluffy Head & Mask -->\
+                    <circle cx="50" cy="48" r="26" fill="#FFFFFF" stroke="#332A29" stroke-width="3.2"/>\
+                    <path d="M 50 28 C 40 28, 34 36, 36 46 C 42 42, 58 42, 64 46 C 66 36, 60 28, 50 28 Z" fill="#7A8B9E" stroke="#332A29" stroke-width="2"/>\
+\
+                    <!-- Piercing Cute Blue Eyes -->\
+                    <circle cx="40" cy="46" r="3.5" fill="#7DD3FC" stroke="#332A29" stroke-width="1.8"/>\
+                    <circle cx="60" cy="46" r="3.5" fill="#7DD3FC" stroke="#332A29" stroke-width="1.8"/>\
+                    <circle cx="40" cy="46" r="1.5" fill="#332A29"/>\
+                    <circle cx="60" cy="46" r="1.5" fill="#332A29"/>\
+\
+                    <!-- Goofy Smile & Tongue -->\
+                    <ellipse cx="50" cy="51" rx="3.5" ry="2.5" fill="#332A29"/>\
+                    <path d="M 45 56 Q 50 64 55 56 Z" fill="#FF8B94" stroke="#332A29" stroke-width="1.8"/>\
+\
+                    <!-- Soft Cheeks -->\
+                    <circle cx="33" cy="53" r="3.5" fill="#FFB7B2" opacity="0.85"/>\
+                    <circle cx="67" cy="53" r="3.5" fill="#FFB7B2" opacity="0.85"/>\
+\
+                    <!-- Cute Pastel Blue Scarf -->\
+                    <path d="M 32 66 C 36 60, 64 60, 68 66 C 64 73, 36 73, 32 66 Z" fill="#B3C5D7" stroke="#332A29" stroke-width="2.8" stroke-linejoin="round"/>\
+                </svg>`,\
+                quote: "\uc0\u3626 \u3634 \u3618 \u3605 \u3621 \u3585  \u3605 \u3633 \u3623 \u3605 \u3638 \u3591 \u3604 \u3619 \u3634 \u3617 \u3656 \u3634  \u3649 \u3605 \u3656 \u3619 \u3633 \u3585 \u3651 \u3588 \u3619 \u3649 \u3621 \u3657 \u3623 \u3607 \u3640 \u3656 \u3617 \u3626 \u3640 \u3604 \u3605 \u3633 \u3623 \u3626 \u3640 \u3604 \u3627 \u3633 \u3623 \u3651 \u3592 ",\
+                relationshipStyle: "\uc0\u3588 \u3623 \u3634 \u3617 \u3626 \u3633 \u3617 \u3614 \u3633 \u3609 \u3608 \u3660 \u3586 \u3629 \u3591 \u3588 \u3640 \u3603 \u3648 \u3605 \u3655 \u3617 \u3652 \u3611 \u3604 \u3657 \u3623 \u3618 \u3626 \u3637 \u3626 \u3633 \u3609 ! \u3588 \u3640 \u3603 \u3648 \u3611 \u3655 \u3609 \u3588 \u3609 \u3648 \u3611 \u3636 \u3604 \u3648 \u3612 \u3618  \u3629 \u3634 \u3619 \u3617 \u3603 \u3660 \u3604 \u3637  \u3617 \u3637 \u3617 \u3640 \u3617 \u3604 \u3619 \u3634 \u3617 \u3656 \u3634 \u3586 \u3635 \u3654  \u3651 \u3627 \u3657 \u3649 \u3615 \u3609 \u3627 \u3633 \u3623 \u3648 \u3619 \u3634 \u3632 \u3648 \u3626 \u3617 \u3629  \u3619 \u3633 \u3585 \u3588 \u3623 \u3634 \u3617 \u3605 \u3639 \u3656 \u3609 \u3648 \u3605 \u3657 \u3609  \u3649 \u3621 \u3632 \u3594 \u3629 \u3610 \u3651 \u3627 \u3657 \u3649 \u3615 \u3609 \u3626 \u3609 \u3651 \u3592 \u3605 \u3621 \u3629 \u3604 \u3648 \u3623 \u3621 \u3634 ",\
+                problemHandling: "\uc0\u3648 \u3623 \u3621 \u3634 \u3650 \u3585 \u3619 \u3608  \u3588 \u3640 \u3603 \u3629 \u3634 \u3592 \u3592 \u3632 \u3650 \u3623 \u3618 \u3623 \u3634 \u3618 \u3627 \u3619 \u3639 \u3629 \u3605 \u3633 \u3604 \u3614 \u3657 \u3629 \u3651 \u3627 \u3597 \u3656 \u3650 \u3605 \u3648 \u3627 \u3617 \u3639 \u3629 \u3609 \u3621 \u3632 \u3588 \u3619 \u3604 \u3619 \u3634 \u3617 \u3656 \u3634  \u3649 \u3605 \u3656 \u3592 \u3619 \u3636 \u3591 \u3654  \u3649 \u3621 \u3657 \u3623 \u3650 \u3585 \u3619 \u3608 \u3591 \u3656 \u3634 \u3618 \u3627 \u3634 \u3618 \u3648 \u3619 \u3655 \u3623 \u3617 \u3634 \u3585 ! \u3649 \u3588 \u3656 \u3649 \u3615 \u3609 \u3585 \u3629 \u3604 \u3627 \u3619 \u3639 \u3629 \u3614 \u3634 \u3652 \u3611 \u3585 \u3636 \u3609 \u3586 \u3629 \u3591 \u3629 \u3619 \u3656 \u3629 \u3618 \u3585 \u3655 \u3621 \u3639 \u3617 \u3627 \u3617 \u3604 \u3649 \u3621 \u3657 \u3623 ",\
+                pros: "\uc0\u3648 \u3611 \u3636 \u3604 \u3648 \u3612 \u3618  \u3605 \u3621 \u3585  \u3626 \u3619 \u3657 \u3634 \u3591 \u3626 \u3637 \u3626 \u3633 \u3609  \u3652 \u3617 \u3656 \u3617 \u3637 \u3621 \u3633 \u3610 \u3621 \u3617 \u3588 \u3617 \u3651 \u3609  \u3649 \u3626 \u3604 \u3591 \u3629 \u3629 \u3585 \u3594 \u3633 \u3604 \u3648 \u3592 \u3609 ",\
+                cons: "\uc0\u3629 \u3634 \u3619 \u3617 \u3603 \u3660 \u3586 \u3638 \u3657 \u3609 \u3621 \u3591 \u3652 \u3623  \u3610 \u3634 \u3591 \u3588 \u3619 \u3633 \u3657 \u3591 \u3648 \u3612 \u3621 \u3629 \u3651 \u3594 \u3657 \u3585 \u3619 \u3632 \u3649 \u3626 \u3629 \u3634 \u3619 \u3617 \u3603 \u3660 \u3617 \u3634 \u3585 \u3585 \u3623 \u3656 \u3634 \u3648 \u3627 \u3605 \u3640 \u3612 \u3621 ",\
+                compatibleDog: "\uc0\u3609 \u3657 \u3629 \u3591 \u3627 \u3617 \u3634 \u3588 \u3629 \u3619 \u3660 \u3585 \u3637 \u3657  \u3627 \u3619 \u3639 \u3629  \u3630 \u3633 \u3626 \u3585 \u3637  (\u3626 \u3634 \u3618 \u3630 \u3634 \u3614 \u3619 \u3657 \u3629 \u3617 \u3648 \u3610 \u3637 \u3618 \u3623  \u3648 \u3621 \u3656 \u3609 \u3617 \u3640 \u3585 \u3605 \u3621 \u3585 \u3619 \u3633 \u3610 \u3626 \u3656 \u3591 \u3585 \u3633 \u3609 \u3652 \u3604 \u3657 \u3605 \u3621 \u3629 \u3604  24 \u3594 \u3617 .)",\
+                compatibleCat: "\uc0\u3649 \u3617 \u3623 \u3626 \u3615 \u3636 \u3591 \u3595 \u3660 \u3626 \u3634 \u3618 \u3630 \u3634  (Sphynx Cat) \'97 \u3627 \u3609 \u3657 \u3634 \u3585 \u3623 \u3609 \u3654  \u3607 \u3637 \u3656 \u3619 \u3633 \u3610 \u3617 \u3640 \u3585 \u3604 \u3619 \u3634 \u3617 \u3656 \u3634 \u3586 \u3629 \u3591 \u3630 \u3633 \u3626 \u3585 \u3637 \u3652 \u3604 \u3657 \u3629 \u3618 \u3656 \u3634 \u3591 \u3648 \u3586 \u3657 \u3634 \u3586 \u3634 !",\
+                warmText: "\uc0\u3588 \u3623 \u3634 \u3617 \u3609 \u3656 \u3634 \u3619 \u3633 \u3585 \u3649 \u3610 \u3610 \u3648 \u3611 \u3655 \u3609 \u3608 \u3619 \u3619 \u3617 \u3594 \u3634 \u3605 \u3636 \u3609 \u3637 \u3657 \u3588 \u3639 \u3629 \u3648 \u3626 \u3609 \u3656 \u3627 \u3660 \u3648 \u3593 \u3614 \u3634 \u3632 \u3605 \u3633 \u3623 \u3586 \u3629 \u3591 \u3588 \u3640 \u3603 \u3648 \u3621 \u3618 \u3609 \u3632  \{name\} \u3629 \u3618 \u3641 \u3656 \u3648 \u3611 \u3655 \u3609 \u3588 \u3623 \u3634 \u3617 \u3626 \u3604 \u3651 \u3626 \u3649 \u3621 \u3632 \u3619 \u3629 \u3618 \u3618 \u3636 \u3657 \u3617 \u3649 \u3610 \u3610 \u3609 \u3637 \u3657 \u3652 \u3611 \u3609 \u3634 \u3609 \u3654  \u3609 \u3632 \u3650 \u3630 \u3656 \u3591 !"\
+            \},\
+            chihuahua: \{\
+                name: "\uc0\u3594 \u3636 \u3623 \u3634 \u3623 \u3634  (Chihuahua)",\
+                icon: "\uc0\u55357 \u56341 \u8205 \u55358 \u56762 ",\
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full">\
+                    <!-- Fluffy Petite White Pup in Strawberry Bonnet -->\
+                    <circle cx="50" cy="50" r="44" fill="#FFFDF5"/>\
+                    \
+                    <!-- Giant Bat Ears peeking -->\
+                    <path d="M 24 38 C 2 15, 12 5, 36 26 Z" fill="#F5C77E" stroke="#332A29" stroke-width="3" stroke-linecap="round"/>\
+                    <path d="M 76 38 C 98 15, 88 5, 64 26 Z" fill="#F5C77E" stroke="#332A29" stroke-width="3" stroke-linecap="round"/>\
+\
+                    <!-- Red Strawberry Bonnet -->\
+                    <path d="M 28 48 C 24 28, 38 18, 50 18 C 62 18, 76 28, 72 48 C 74 64, 64 74, 50 74 C 36 74, 26 64, 28 48 Z" fill="#FF8B94" stroke="#332A29" stroke-width="3.2" stroke-linejoin="round"/>\
+                    <!-- Strawberry Seeds -->\
+                    <circle cx="38" cy="26" r="1.2" fill="#FFE8A3"/>\
+                    <circle cx="62" cy="26" r="1.2" fill="#FFE8A3"/>\
+                    <circle cx="50" cy="22" r="1.2" fill="#FFE8A3"/>\
+\
+                    <!-- Inner White Face -->\
+                    <circle cx="50" cy="49" r="18" fill="#FFFFFF" stroke="#332A29" stroke-width="2.5"/>\
+\
+                    <!-- Giant Shiny Black Eyes -->\
+                    <circle cx="42" cy="46" r="4" fill="#332A29"/>\
+                    <circle cx="58" cy="46" r="4" fill="#332A29"/>\
+                    <circle cx="40.5" cy="44" r="1.5" fill="#FFFFFF"/>\
+                    <circle cx="56.5" cy="44" r="1.5" fill="#FFFFFF"/>\
+\
+                    <!-- Tiny Nose -->\
+                    <ellipse cx="50" cy="51" rx="2.8" ry="2" fill="#332A29"/>\
+                    <path d="M 47 55 Q 50 57 53 55" stroke="#332A29" stroke-width="1.8" fill="none" stroke-linecap="round"/>\
+\
+                    <!-- Cheeks -->\
+                    <ellipse cx="36" cy="52" rx="3" ry="2" fill="#FFAAA6" opacity="0.9"/>\
+                    <ellipse cx="64" cy="52" rx="3" ry="2" fill="#FFAAA6" opacity="0.9"/>\
+                </svg>`,\
+                quote: "\uc0\u3605 \u3633 \u3623 \u3648 \u3621 \u3655 \u3585 \u3651 \u3592 \u3651 \u3627 \u3597 \u3656  \u3611 \u3585 \u3611 \u3657 \u3629 \u3591 \u3648 \u3608 \u3629 \u3648 \u3605 \u3655 \u3617 \u3607 \u3637 \u3656  \u3627 \u3623 \u3591 \u3649 \u3621 \u3632 \u3619 \u3633 \u3585 \u3648 \u3608 \u3629 \u3607 \u3637 \u3656 \u3626 \u3640 \u3604 ",\
+                relationshipStyle: "\uc0\u3588 \u3640 \u3603 \u3648 \u3611 \u3655 \u3609 \u3588 \u3609 \u3605 \u3633 \u3623 \u3648 \u3621 \u3655 \u3585 \u3649 \u3605 \u3656 \u3627 \u3633 \u3623 \u3651 \u3592 \u3651 \u3627 \u3597 \u3656 \u3617 \u3634 \u3585 ! \u3651 \u3609 \u3588 \u3623 \u3634 \u3617 \u3626 \u3633 \u3617 \u3614 \u3633 \u3609 \u3608 \u3660 \u3588 \u3640 \u3603 \u3592 \u3632 \u3611 \u3585 \u3611 \u3657 \u3629 \u3591 \u3649 \u3615 \u3609 \u3629 \u3618 \u3656 \u3634 \u3591 \u3604 \u3637  \u3617 \u3637 \u3588 \u3623 \u3634 \u3617 \u3627 \u3623 \u3591 \u3649 \u3627 \u3609  \u3586 \u3637 \u3657 \u3627 \u3638 \u3591 \u3648 \u3610 \u3634 \u3654  \u3649 \u3605 \u3656 \u3648 \u3614 \u3619 \u3634 \u3632 \u3619 \u3633 \u3585 \u3617 \u3634 \u3585 \u3592 \u3638 \u3591 \u3618 \u3629 \u3617 \u3651 \u3627 \u3657 \u3649 \u3615 \u3609 \u3588 \u3609 \u3648 \u3604 \u3637 \u3618 \u3623 \u3648 \u3607 \u3656 \u3634 \u3609 \u3633 \u3657 \u3609 ",\
+                problemHandling: "\uc0\u3648 \u3617 \u3639 \u3656 \u3629 \u3648 \u3585 \u3636 \u3604 \u3611 \u3633 \u3597 \u3627 \u3634  \u3588 \u3640 \u3603 \u3629 \u3634 \u3592 \u3592 \u3632 \u3605 \u3633 \u3657 \u3591 \u3585 \u3634 \u3619 \u3660 \u3604 \u3611 \u3585 \u3611 \u3657 \u3629 \u3591 \u3605 \u3633 \u3623 \u3648 \u3629 \u3591 \u3649 \u3621 \u3632 \u3649 \u3626 \u3604 \u3591 \u3588 \u3623 \u3634 \u3617 \u3627 \u3591 \u3640 \u3604 \u3627 \u3591 \u3636 \u3604 \u3629 \u3629 \u3585 \u3617 \u3634 \u3604 \u3656 \u3623 \u3609 \u3652 \u3611 \u3627 \u3609 \u3656 \u3629 \u3618  \u3649 \u3605 \u3656 \u3592 \u3619 \u3636 \u3591 \u3654  \u3586 \u3657 \u3634 \u3591 \u3651 \u3609 \u3652 \u3623 \u3605 \u3656 \u3629 \u3588 \u3623 \u3634 \u3617 \u3619 \u3641 \u3657 \u3626 \u3638 \u3585 \u3617 \u3634 \u3585  \u3649 \u3588 \u3656 \u3652 \u3604 \u3657 \u3618 \u3636 \u3609 \u3588 \u3635 \u3623 \u3656 \u3634  '\u3586 \u3629 \u3650 \u3607 \u3625 ' \u3607 \u3637 \u3656 \u3592 \u3619 \u3636 \u3591 \u3651 \u3592 \u3585 \u3655 \u3614 \u3619 \u3657 \u3629 \u3617 \u3629 \u3656 \u3629 \u3609 \u3619 \u3632 \u3607 \u3623 \u3618 ",\
+                pros: "\uc0\u3619 \u3633 \u3585 \u3648 \u3604 \u3637 \u3618 \u3623 \u3651 \u3592 \u3648 \u3604 \u3637 \u3618 \u3623  \u3611 \u3585 \u3611 \u3657 \u3629 \u3591 \u3588 \u3609 \u3619 \u3633 \u3585 \u3604 \u3637 \u3648 \u3618 \u3637 \u3656 \u3618 \u3617  \u3617 \u3637 \u3588 \u3623 \u3634 \u3617 \u3651 \u3626 \u3656 \u3651 \u3592 \u3626 \u3641 \u3591 \u3617 \u3634 \u3585 ",\
+                cons: "\uc0\u3586 \u3637 \u3657 \u3627 \u3638 \u3591  \u3605 \u3639 \u3656 \u3609 \u3605 \u3585 \u3651 \u3592 \u3591 \u3656 \u3634 \u3618  Sensitive \u3585 \u3633 \u3610 \u3588 \u3635 \u3614 \u3641 \u3604 \u3586 \u3629 \u3591 \u3649 \u3615 \u3609 \u3648 \u3611 \u3655 \u3609 \u3614 \u3636 \u3648 \u3624 \u3625 ",\
+                compatibleDog: "\uc0\u3609 \u3657 \u3629 \u3591 \u3627 \u3617 \u3634 \u3621 \u3634 \u3610 \u3619 \u3634 \u3604 \u3629 \u3619 \u3660  \u3627 \u3619 \u3639 \u3629  \u3650 \u3585 \u3621 \u3648 \u3604 \u3657 \u3609  (\u3605 \u3633 \u3623 \u3650 \u3605 \u3626 \u3640 \u3586 \u3640 \u3617  \u3588 \u3629 \u3618 \u3650 \u3629 \u3659 \u3649 \u3621 \u3632 \u3648 \u3588 \u3637 \u3618 \u3591 \u3586 \u3657 \u3634 \u3591 \u3594 \u3636 \u3623 \u3634 \u3623 \u3634 \u3651 \u3627 \u3657 \u3619 \u3641 \u3657 \u3626 \u3638 \u3585 \u3611 \u3621 \u3629 \u3604 \u3616 \u3633 \u3618 \u3648 \u3626 \u3617 \u3629 )",\
+                compatibleCat: "\uc0\u3649 \u3617 \u3623 \u3648 \u3611 \u3629 \u3619 \u3660 \u3648 \u3595 \u3637 \u3618 \u3626 \u3634 \u3618 \u3650 \u3629 \u3659  (Persian Cat) \'97 \u3626 \u3604 \u3651 \u3626 \u3609 \u3636 \u3656 \u3591 \u3654  \u3626 \u3591 \u3610 \u3609 \u3636 \u3656 \u3591  \u3651 \u3627 \u3657 \u3594 \u3636 \u3623 \u3634 \u3623 \u3634 \u3626 \u3610 \u3634 \u3618 \u3651 \u3592 \u3652 \u3617 \u3656 \u3591 \u3629 \u3649 \u3591 !",\
+                warmText: "\uc0\u3606 \u3638 \u3591 \u3592 \u3632 \u3604 \u3641 \u3627 \u3657 \u3634 \u3623 \u3654  \u3649 \u3605 \u3656 \u3627 \u3633 \u3623 \u3651 \u3592 \u3586 \u3629 \u3591 \u3588 \u3640 \u3603 \u3629 \u3656 \u3629 \u3609 \u3650 \u3618 \u3609 \u3649 \u3621 \u3632 \u3609 \u3656 \u3634 \u3619 \u3633 \u3585 \u3617 \u3634 \u3585 \u3609 \u3632  \{name\} \u3588 \u3656 \u3629 \u3618 \u3654  \u3588 \u3640 \u3618 \u3585 \u3633 \u3609 \u3604 \u3657 \u3623 \u3618 \u3588 \u3623 \u3634 \u3617 \u3629 \u3610 \u3629 \u3640 \u3656 \u3609  \u3649 \u3621 \u3657 \u3623 \u3588 \u3623 \u3634 \u3617 \u3619 \u3633 \u3585 \u3592 \u3632 \u3619 \u3634 \u3610 \u3619 \u3639 \u3656 \u3609 \u3626 \u3604 \u3651 \u3626 !"\
+            \},\
+            pug: \{\
+                name: "\uc0\u3611 \u3633 \u3658 \u3585  (Pug)",\
+                icon: "\uc0\u55357 \u56374 ",\
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full">\
+                    <!-- Fluffy Pug Doodle in Chef Bonnet/Bear Hood -->\
+                    <circle cx="50" cy="50" r="44" fill="#FFFDF5"/>\
+                    \
+                    <!-- Floppy Dark Ears -->\
+                    <path d="M 20 34 C 12 38, 16 58, 28 50 Z" fill="#332A29" stroke="#332A29" stroke-width="3" stroke-linecap="round"/>\
+                    <path d="M 80 34 C 88 38, 84 58, 72 50 Z" fill="#332A29" stroke="#332A29" stroke-width="3" stroke-linecap="round"/>\
+\
+                    <!-- Round Fawn Head -->\
+                    <circle cx="50" cy="48" r="26" fill="#F5C77E" stroke="#332A29" stroke-width="3.2"/>\
+                    \
+                    <!-- Wrinkly Forehead lines -->\
+                    <path d="M 44 30 Q 50 26 56 30" stroke="#332A29" stroke-width="2" fill="none" stroke-linecap="round"/>\
+                    <path d="M 46 34 Q 50 32 54 34" stroke="#332A29" stroke-width="2" fill="none" stroke-linecap="round"/>\
+\
+                    <!-- Black Squishy Muzzle -->\
+                    <ellipse cx="50" cy="54" rx="13" ry="9" fill="#332A29"/>\
+                    <ellipse cx="50" cy="50" rx="4" ry="2.8" fill="#1C1917"/>\
+\
+                    <!-- Big Round Sad-Cute Eyes -->\
+                    <circle cx="37" cy="44" r="4.2" fill="#FFFFFF"/>\
+                    <circle cx="63" cy="44" r="4.2" fill="#FFFFFF"/>\
+                    <circle cx="37" cy="44" r="2.8" fill="#332A29"/>\
+                    <circle cx="63" cy="44" r="2.8" fill="#332A29"/>\
+                    <circle cx="38" cy="42.8" r="1" fill="#FFFFFF"/>\
+                    <circle cx="64" cy="42.8" r="1" fill="#FFFFFF"/>\
+\
+                    <!-- Tongue Out -->\
+                    <path d="M 48 57 Q 51 64 54 58 Z" fill="#FF8B94"/>\
+\
+                    <!-- Rosy Blush -->\
+                    <circle cx="28" cy="52" r="3.5" fill="#FFB7B2" opacity="0.85"/>\
+                    <circle cx="72" cy="52" r="3.5" fill="#FFB7B2" opacity="0.85"/>\
+                </svg>`,\
+                quote: "\uc0\u3626 \u3634 \u3618 \u3594 \u3636 \u3621  \u3594 \u3636 \u3621 \u3592 \u3609 \u3609 \u3656 \u3634 \u3648 \u3629 \u3655 \u3609 \u3604 \u3641  \u3594 \u3629 \u3610 \u3648 \u3588 \u3637 \u3618 \u3591 \u3586 \u3657 \u3634 \u3591 \u3651 \u3609 \u3623 \u3633 \u3609 \u3626 \u3610 \u3634 \u3618 \u3654 ",\
+                relationshipStyle: "\uc0\u3588 \u3640 \u3603 \u3648 \u3611 \u3655 \u3609 \u3588 \u3609 \u3591 \u3656 \u3634 \u3618 \u3654  \u3626 \u3610 \u3634 \u3618 \u3654  \u3652 \u3617 \u3656 \u3648 \u3619 \u3639 \u3656 \u3629 \u3591 \u3617 \u3634 \u3585  \u3594 \u3629 \u3610 \u3585 \u3634 \u3619 \u3609 \u3629 \u3609 \u3604 \u3641 \u3595 \u3637 \u3619 \u3637 \u3626 \u3660 \u3585 \u3629 \u3604 \u3585 \u3633 \u3609 \u3629 \u3618 \u3641 \u3656 \u3610 \u3657 \u3634 \u3609 \u3617 \u3634 \u3585 \u3585 \u3623 \u3656 \u3634 \u3585 \u3634 \u3619 \u3629 \u3629 \u3585 \u3652 \u3611 \u3623 \u3640 \u3656 \u3609 \u3623 \u3634 \u3618 \u3586 \u3657 \u3634 \u3591 \u3609 \u3629 \u3585  \u3588 \u3640 \u3603 \u3588 \u3639 \u3629 \u3588 \u3623 \u3634 \u3617 \u3626 \u3610 \u3634 \u3618 \u3651 \u3592 \u3649 \u3621 \u3632 \u3648 \u3611 \u3655 \u3609 \u3648 \u3595 \u3615 \u3650 \u3595 \u3609 \u3586 \u3629 \u3591 \u3649 \u3615 \u3609 \u3629 \u3618 \u3656 \u3634 \u3591 \u3649 \u3607 \u3657 \u3592 \u3619 \u3636 \u3591 ",\
+                problemHandling: "\uc0\u3588 \u3640 \u3603 \u3627 \u3621 \u3637 \u3585 \u3648 \u3621 \u3637 \u3656 \u3618 \u3591 \u3585 \u3634 \u3619 \u3607 \u3632 \u3648 \u3621 \u3634 \u3632 \u3607 \u3640 \u3585 \u3619 \u3641 \u3611 \u3649 \u3610 \u3610  \u3627 \u3634 \u3585 \u3617 \u3637 \u3588 \u3623 \u3634 \u3617 \u3648 \u3627 \u3655 \u3609 \u3652 \u3617 \u3656 \u3605 \u3619 \u3591 \u3585 \u3633 \u3609  \u3588 \u3640 \u3603 \u3617 \u3633 \u3585 \u3592 \u3632 \u3609 \u3636 \u3656 \u3591 \u3654  \u3618 \u3629 \u3617 \u3619 \u3633 \u3610  \u3649 \u3621 \u3632 \u3648 \u3609 \u3657 \u3609 \u3585 \u3634 \u3619 \u3586 \u3629 \u3650 \u3607 \u3625 \u3627 \u3619 \u3639 \u3629 \u3611 \u3619 \u3632 \u3609 \u3637 \u3611 \u3619 \u3632 \u3609 \u3629 \u3617 \u3648 \u3614 \u3639 \u3656 \u3629 \u3651 \u3627 \u3657 \u3610 \u3657 \u3634 \u3609 \u3585 \u3621 \u3633 \u3610 \u3617 \u3634 \u3626 \u3591 \u3610 \u3626 \u3640 \u3586 \u3648 \u3619 \u3655 \u3623 \u3607 \u3637 \u3656 \u3626 \u3640 \u3604 ",\
+                pros: "\uc0\u3629 \u3618 \u3641 \u3656 \u3604 \u3657 \u3623 \u3618 \u3649 \u3621 \u3657 \u3623 \u3626 \u3610 \u3634 \u3618 \u3651 \u3592  \u3652 \u3617 \u3656 \u3648 \u3619 \u3639 \u3656 \u3629 \u3591 \u3617 \u3634 \u3585  \u3629 \u3610 \u3629 \u3640 \u3656 \u3609  \u3648 \u3611 \u3655 \u3609 \u3612 \u3641 \u3657 \u3615 \u3633 \u3591 \u3649 \u3621 \u3632 \u3648 \u3614 \u3639 \u3656 \u3629 \u3609 \u3607 \u3637 \u3656 \u3604 \u3637 ",\
+                cons: "\uc0\u3648 \u3593 \u3639 \u3656 \u3629 \u3618 \u3594 \u3634 \u3610 \u3634 \u3591 \u3588 \u3619 \u3633 \u3657 \u3591  \u3627 \u3619 \u3639 \u3629 \u3648 \u3585 \u3619 \u3591 \u3651 \u3592 \u3592 \u3609 \u3652 \u3617 \u3656 \u3585 \u3621 \u3657 \u3634 \u3610 \u3629 \u3585 \u3588 \u3623 \u3634 \u3617 \u3605 \u3657 \u3629 \u3591 \u3585 \u3634 \u3619 \u3607 \u3637 \u3656 \u3649 \u3607 \u3657 \u3592 \u3619 \u3636 \u3591 \u3586 \u3629 \u3591 \u3605 \u3633 \u3623 \u3648 \u3629 \u3591 ",\
+                compatibleDog: "\uc0\u3609 \u3657 \u3629 \u3591 \u3627 \u3617 \u3634 \u3594 \u3636 \u3610 \u3632  \u3627 \u3619 \u3639 \u3629  \u3614 \u3633 \u3658 \u3585  (\u3626 \u3634 \u3618 \u3594 \u3636 \u3621 \u3626 \u3591 \u3610 \u3648 \u3591 \u3637 \u3618 \u3610  \u3585 \u3629 \u3604 \u3585 \u3633 \u3609 \u3609 \u3629 \u3609 \u3604 \u3641 \u3595 \u3637 \u3619 \u3637 \u3626 \u3660 \u3652 \u3604 \u3657 \u3629 \u3618 \u3656 \u3634 \u3591 \u3652 \u3619 \u3657 \u3585 \u3633 \u3591 \u3623 \u3621 )",\
+                compatibleCat: "\uc0\u3649 \u3617 \u3623 \u3626 \u3585 \u3629 \u3605 \u3605 \u3636 \u3594  \u3650 \u3615 \u3621 \u3604 \u3660  (Scottish Fold) \'97 \u3649 \u3617 \u3623 \u3627 \u3641 \u3614 \u3633 \u3610 \u3605 \u3633 \u3623 \u3585 \u3621 \u3617  \u3609 \u3640 \u3656 \u3617 \u3609 \u3636 \u3656 \u3617 \u3594 \u3629 \u3610 \u3609 \u3629 \u3609 \u3595 \u3640 \u3585  \u3594 \u3636 \u3621 \u3586 \u3633 \u3657 \u3609 \u3626 \u3640 \u3604 !",\
+                warmText: "\uc0\u3588 \u3623 \u3634 \u3617 \u3626 \u3610 \u3634 \u3618 \u3651 \u3592 \u3607 \u3637 \u3656 \u3588 \u3640 \u3603 \u3617 \u3629 \u3610 \u3651 \u3627 \u3657 \u3588 \u3609 \u3586 \u3657 \u3634 \u3591 \u3654  \u3617 \u3637 \u3588 \u3656 \u3634 \u3617 \u3627 \u3634 \u3624 \u3634 \u3621 \u3609 \u3632  \{name\} \u3629 \u3618 \u3656 \u3634 \u3621 \u3639 \u3617 \u3610 \u3629 \u3585 \u3588 \u3623 \u3634 \u3617 \u3619 \u3641 \u3657 \u3626 \u3638 \u3585 \u3592 \u3619 \u3636 \u3591 \u3654  \u3586 \u3629 \u3591 \u3605 \u3633 \u3623 \u3648 \u3629 \u3591 \u3651 \u3627 \u3657 \u3649 \u3615 \u3609 \u3615 \u3633 \u3591 \u3610 \u3657 \u3634 \u3591 \u3609 \u3632 !"\
+            \},\
+            labrador: \{\
+                name: "\uc0\u3621 \u3634 \u3610 \u3619 \u3634 \u3604 \u3629 \u3619 \u3660  \u3619 \u3637 \u3607 \u3619 \u3637 \u3615 \u3648 \u3623 \u3629 \u3619 \u3660  (Labrador)",\
+                icon: "\uc0\u55358 \u56750 ",\
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full">\
+                    <!-- Fluffy Labrador Doodle with Ducky / Leaf Cap -->\
+                    <circle cx="50" cy="50" r="44" fill="#FFFDF5"/>\
+                    \
+                    <!-- Soft Floppy Ears -->\
+                    <path d="M 18 36 C 8 42, 10 68, 24 64 C 27 52, 24 40, 18 36 Z" fill="#FFFFFF" stroke="#332A29" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>\
+                    <path d="M 82 36 C 92 42, 90 68, 76 64 C 73 52, 76 40, 82 36 Z" fill="#FFFFFF" stroke="#332A29" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>\
+\
+                    <!-- Fluffy White Head -->\
+                    <circle cx="50" cy="48" r="27" fill="#FFFFFF" stroke="#332A29" stroke-width="3.2"/>\
+\
+                    <!-- Cute Ducky Yellow Hat on Head -->\
+                    <path d="M 38 24 C 38 16, 62 16, 62 24 Z" fill="#FFE8A3" stroke="#332A29" stroke-width="2.5" stroke-linejoin="round"/>\
+                    <ellipse cx="50" cy="24" rx="14" ry="4" fill="#FFE8A3" stroke="#332A29" stroke-width="2"/>\
+\
+                    <!-- Eyes -->\
+                    <circle cx="39" cy="46" r="3.2" fill="#332A29"/>\
+                    <circle cx="61" cy="46" r="3.2" fill="#332A29"/>\
+                    <circle cx="40" cy="44.8" r="1" fill="#FFFFFF"/>\
+                    <circle cx="62" cy="44.8" r="1" fill="#FFFFFF"/>\
+\
+                    <!-- Broad Gentle Snout & Smile -->\
+                    <ellipse cx="50" cy="54" rx="9" ry="6.5" fill="#FFFBF5" stroke="#332A29" stroke-width="2"/>\
+                    <ellipse cx="50" cy="51.5" rx="3.8" ry="2.6" fill="#332A29"/>\
+                    <path d="M 45 56 Q 50 60 55 56" stroke="#332A29" stroke-width="2" fill="none" stroke-linecap="round"/>\
+\
+                    <!-- Cute Cheeks -->\
+                    <ellipse cx="32" cy="52" rx="4.5" ry="3" fill="#FFB7B2" opacity="0.85"/>\
+                    <ellipse cx="68" cy="52" rx="4.5" ry="3" fill="#FFB7B2" opacity="0.85"/>\
+                </svg>`,\
+                quote: "\uc0\u3627 \u3609 \u3633 \u3585 \u3649 \u3609 \u3656 \u3609  \u3617 \u3633 \u3656 \u3609 \u3588 \u3591  \u3614 \u3638 \u3656 \u3591 \u3614 \u3634 \u3652 \u3604 \u3657  \u3614 \u3619 \u3657 \u3629 \u3617 \u3621 \u3640 \u3618 \u3652 \u3611 \u3585 \u3633 \u3610 \u3648 \u3608 \u3629 \u3607 \u3640 \u3585 \u3610 \u3607 \u3607 \u3604 \u3626 \u3629 \u3610 ",\
+                relationshipStyle: "\uc0\u3588 \u3640 \u3603 \u3648 \u3611 \u3655 \u3609 \u3588 \u3609 \u3617 \u3637 \u3588 \u3623 \u3634 \u3617 \u3595 \u3639 \u3656 \u3629 \u3626 \u3633 \u3605 \u3618 \u3660  \u3627 \u3609 \u3633 \u3585 \u3649 \u3609 \u3656 \u3609  \u3649 \u3621 \u3632 \u3614 \u3638 \u3656 \u3591 \u3614 \u3634 \u3652 \u3604 \u3657 \u3626 \u3641 \u3591 \u3617 \u3634 \u3585  \u3648 \u3611 \u3655 \u3609 \u3588 \u3641 \u3656 \u3588 \u3636 \u3604 \u3607 \u3637 \u3656 \u3604 \u3637  \u3614 \u3619 \u3657 \u3629 \u3617 \u3626 \u3609 \u3633 \u3610 \u3626 \u3609 \u3640 \u3609 \u3649 \u3615 \u3609 \u3651 \u3609 \u3607 \u3640 \u3585 \u3648 \u3619 \u3639 \u3656 \u3629 \u3591  \u3648 \u3611 \u3655 \u3609 \u3612 \u3641 \u3657 \u3609 \u3635 \u3649 \u3621 \u3632 \u3612 \u3641 \u3657 \u3605 \u3634 \u3617 \u3607 \u3637 \u3656 \u3604 \u3637 \u3651 \u3609 \u3648 \u3623 \u3621 \u3634 \u3607 \u3637 \u3656 \u3648 \u3627 \u3617 \u3634 \u3632 \u3626 \u3617 ",\
+                problemHandling: "\uc0\u3648 \u3617 \u3639 \u3656 \u3629 \u3648 \u3585 \u3636 \u3604 \u3611 \u3633 \u3597 \u3627 \u3634  \u3588 \u3640 \u3603 \u3651 \u3594 \u3657 \u3609 \u3657 \u3635 \u3648 \u3618 \u3655 \u3609 \u3648 \u3586 \u3657 \u3634 \u3621 \u3641 \u3610  \u3617 \u3637 \u3626 \u3605 \u3636  \u3619 \u3633 \u3610 \u3615 \u3633 \u3591 \u3629 \u3618 \u3656 \u3634 \u3591 \u3605 \u3633 \u3657 \u3591 \u3651 \u3592  \u3649 \u3621 \u3632 \u3648 \u3609 \u3657 \u3609 \u3627 \u3634 \u3607 \u3634 \u3591 \u3649 \u3585 \u3657 \u3652 \u3586 \u3611 \u3633 \u3597 \u3627 \u3634 \u3617 \u3634 \u3585 \u3585 \u3623 \u3656 \u3634 \u3585 \u3634 \u3619 \u3651 \u3594 \u3657 \u3629 \u3634 \u3619 \u3617 \u3603 \u3660 \u3651 \u3626 \u3656 \u3585 \u3633 \u3609 ",\
+                pros: "\uc0\u3614 \u3638 \u3656 \u3591 \u3614 \u3634 \u3652 \u3604 \u3657  \u3617 \u3633 \u3656 \u3609 \u3588 \u3591  \u3617 \u3637 \u3626 \u3605 \u3636  \u3629 \u3604 \u3607 \u3609 \u3626 \u3641 \u3591  \u3649 \u3621 \u3632 \u3619 \u3633 \u3585 \u3651 \u3588 \u3619 \u3619 \u3633 \u3585 \u3618 \u3634 \u3623 \u3609 \u3634 \u3609 ",\
+                cons: "\uc0\u3648 \u3585 \u3655 \u3610 \u3629 \u3634 \u3619 \u3617 \u3603 \u3660 \u3648 \u3585 \u3656 \u3591 \u3648 \u3585 \u3636 \u3609 \u3652 \u3611  \u3592 \u3609 \u3649 \u3615 \u3609 \u3629 \u3634 \u3592 \u3604 \u3641 \u3652 \u3617 \u3656 \u3629 \u3629 \u3585 \u3623 \u3656 \u3634 \u3588 \u3640 \u3603 \u3585 \u3635 \u3621 \u3633 \u3591 \u3648 \u3588 \u3619 \u3637 \u3618 \u3604 \u3627 \u3619 \u3639 \u3629 \u3605 \u3657 \u3629 \u3591 \u3585 \u3634 \u3619 \u3585 \u3634 \u3619 \u3604 \u3641 \u3649 \u3621 ",\
+                compatibleDog: "\uc0\u3609 \u3657 \u3629 \u3591 \u3627 \u3617 \u3634 \u3594 \u3636 \u3623 \u3634 \u3623 \u3634  \u3627 \u3619 \u3639 \u3629  \u3614 \u3640 \u3604 \u3648 \u3604 \u3636 \u3657 \u3621  (\u3648 \u3605 \u3636 \u3617 \u3648 \u3605 \u3655 \u3617 \u3588 \u3623 \u3634 \u3617 \u3626 \u3604 \u3651 \u3626 \u3594 \u3656 \u3634 \u3591 \u3629 \u3657 \u3629 \u3609  \u3651 \u3627 \u3657 \u3621 \u3634 \u3610 \u3619 \u3634 \u3604 \u3629 \u3619 \u3660 \u3652 \u3604 \u3657 \u3588 \u3629 \u3618 \u3604 \u3641 \u3649 \u3621 \u3611 \u3585 \u3611 \u3657 \u3629 \u3591 )",\
+                compatibleCat: "\uc0\u3649 \u3617 \u3623 \u3623 \u3636 \u3648 \u3594 \u3637 \u3618 \u3619 \u3617 \u3634 \u3624 \u3594 \u3656 \u3634 \u3591 \u3629 \u3657 \u3629 \u3609  (Siamese Cat) \'97 \u3649 \u3617 \u3623 \u3652 \u3607 \u3618 \u3594 \u3656 \u3634 \u3591 \u3614 \u3641 \u3604 \u3594 \u3656 \u3634 \u3591 \u3611 \u3619 \u3632 \u3592 \u3610  \u3607 \u3637 \u3656 \u3619 \u3641 \u3657 \u3623 \u3656 \u3634 \u3621 \u3634 \u3610 \u3619 \u3634 \u3604 \u3629 \u3619 \u3660 \u3614 \u3638 \u3656 \u3591 \u3614 \u3634 \u3652 \u3604 \u3657 \u3626 \u3640 \u3604 \u3654 !",\
+                warmText: "\uc0\u3588 \u3640 \u3603 \u3648 \u3611 \u3655 \u3609 \u3648 \u3626 \u3634 \u3627 \u3621 \u3633 \u3585 \u3607 \u3637 \u3656 \u3629 \u3610 \u3629 \u3640 \u3656 \u3609 \u3648 \u3626 \u3617 \u3629 \u3648 \u3621 \u3618 \u3609 \u3632  \{name\} \u3618 \u3634 \u3617 \u3648 \u3627 \u3609 \u3639 \u3656 \u3629 \u3618 \u3621 \u3657 \u3634  \u3585 \u3655 \u3629 \u3657 \u3629 \u3609 \u3649 \u3615 \u3609 \u3649 \u3621 \u3632 \u3614 \u3633 \u3585 \u3612 \u3656 \u3629 \u3609 \u3610 \u3657 \u3634 \u3591 \u3609 \u3632 \u3650 \u3630 \u3656 \u3591 !"\
+            \}\
+        \};\
+\
+        const warmQuotes = [\
+            "\uc0\u55356 \u57144  \u3652 \u3617 \u3656 \u3623 \u3656 \u3634 \u3588 \u3640 \u3603 \u3592 \u3632 \u3648 \u3611 \u3655 \u3609 \u3626 \u3640 \u3609 \u3633 \u3586 \u3614 \u3633 \u3609 \u3608 \u3640 \u3660 \u3652 \u3627 \u3609  \u3588 \u3640 \u3603 \u3585 \u3655 \u3626 \u3617 \u3588 \u3623 \u3619 \u3652 \u3604 \u3657 \u3619 \u3633 \u3610 \u3585 \u3634 \u3619 \u3619 \u3633 \u3585 \u3649 \u3621 \u3632 \u3604 \u3641 \u3649 \u3621 \u3629 \u3618 \u3656 \u3634 \u3591 \u3629 \u3656 \u3629 \u3609 \u3650 \u3618 \u3609 \u3607 \u3637 \u3656 \u3626 \u3640 \u3604 \u3651 \u3609 \u3650 \u3621 \u3585 \u3609 \u3632 !",\
+            "\uc0\u55357 \u56382  \u3588 \u3623 \u3634 \u3617 \u3619 \u3633 \u3585 \u3607 \u3637 \u3656 \u3604 \u3637  \u3652 \u3617 \u3656 \u3605 \u3657 \u3629 \u3591 \u3626 \u3617 \u3610 \u3641 \u3619 \u3603 \u3660 \u3649 \u3610 \u3610  \u3649 \u3588 \u3656 \u3617 \u3637 \u3588 \u3609 \u3607 \u3637 \u3656 \u3614 \u3619 \u3657 \u3629 \u3617 \u3619 \u3633 \u3610 \u3615 \u3633 \u3591 \u3649 \u3621 \u3632 \u3585 \u3629 \u3604 \u3588 \u3640 \u3603 \u3652 \u3623 \u3657 \u3651 \u3609 \u3623 \u3633 \u3609 \u3648 \u3627 \u3609 \u3639 \u3656 \u3629 \u3618 \u3621 \u3657 \u3634 \u3585 \u3655 \u3614 \u3629 \u3649 \u3621 \u3657 \u3623 ",\
+            "\uc0\u55356 \u57148  \u3648 \u3626 \u3609 \u3656 \u3627 \u3660 \u3586 \u3629 \u3591 \u3588 \u3640 \u3603 \u3609 \u3656 \u3634 \u3619 \u3633 \u3585 \u3651 \u3609 \u3649 \u3610 \u3610 \u3593 \u3610 \u3633 \u3610 \u3586 \u3629 \u3591 \u3605 \u3633 \u3623 \u3648 \u3629 \u3591  \u3629 \u3618 \u3656 \u3634 \u3621 \u3639 \u3617 \u3651 \u3592 \u3604 \u3637 \u3585 \u3633 \u3610 \u3605 \u3633 \u3623 \u3648 \u3629 \u3591 \u3651 \u3627 \u3657 \u3617 \u3634 \u3585 \u3654  \u3609 \u3632 \u3650 \u3630 \u3656 \u3591 !",\
+            "\uc0\u9728 \u65039  \u3586 \u3629 \u3610 \u3588 \u3640 \u3603 \u3607 \u3637 \u3656 \u3648 \u3611 \u3655 \u3609 \u3588 \u3623 \u3634 \u3617 \u3626 \u3604 \u3651 \u3626 \u3649 \u3621 \u3632 \u3588 \u3623 \u3634 \u3617 \u3629 \u3610 \u3629 \u3640 \u3656 \u3609 \u3651 \u3627 \u3657 \u3588 \u3609 \u3619 \u3629 \u3610 \u3586 \u3657 \u3634 \u3591  \u3586 \u3629 \u3651 \u3627 \u3657 \u3614 \u3610 \u3648 \u3592 \u3629 \u3649 \u3605 \u3656 \u3588 \u3623 \u3634 \u3617 \u3619 \u3633 \u3585 \u3607 \u3637 \u3656 \u3649 \u3626 \u3609 \u3604 \u3637 \u3609 \u3632 ",\
+            "\uc0\u55357 \u56470  \u3627 \u3633 \u3623 \u3651 \u3592 \u3586 \u3629 \u3591 \u3588 \u3640 \u3603 \u3617 \u3637 \u3588 \u3656 \u3634 \u3648 \u3626 \u3617 \u3629  \u3586 \u3629 \u3651 \u3627 \u3657 \u3617 \u3637 \u3588 \u3623 \u3634 \u3617 \u3619 \u3633 \u3585 \u3607 \u3637 \u3656 \u3648 \u3605 \u3655 \u3617 \u3652 \u3611 \u3604 \u3657 \u3623 \u3618 \u3619 \u3629 \u3618 \u3618 \u3636 \u3657 \u3617 \u3649 \u3621 \u3632 \u3588 \u3623 \u3634 \u3617 \u3626 \u3610 \u3634 \u3618 \u3651 \u3592 \u3607 \u3640 \u3585 \u3623 \u3633 \u3609 \u3648 \u3621 \u3618 !",\
+            "\uc0\u55357 \u56374  \u3649 \u3617 \u3657 \u3651 \u3609 \u3623 \u3633 \u3609 \u3607 \u3637 \u3656 \u3650 \u3621 \u3585 \u3648 \u3627 \u3623 \u3637 \u3656 \u3618 \u3591 \u3648 \u3619 \u3639 \u3656 \u3629 \u3591 \u3649 \u3618 \u3656 \u3654  \u3617 \u3634 \u3651 \u3626 \u3656  \u3592 \u3635 \u3652 \u3623 \u3657 \u3623 \u3656 \u3634 \u3588 \u3640 \u3603 \u3588 \u3639 \u3629 \u3609 \u3657 \u3629 \u3591 \u3627 \u3617 \u3634 \u3649 \u3626 \u3609 \u3609 \u3656 \u3634 \u3619 \u3633 \u3585 \u3607 \u3637 \u3656 \u3626 \u3640 \u3604 \u3648 \u3626 \u3617 \u3629 !"\
+        ];\
+\
+        document.addEventListener('DOMContentLoaded', () => \{\
+            renderPredictionCards();\
+        \});\
+\
+        // Render Self-Prediction Breed Cards (Page 2) with exact breed SVGs\
+        function renderPredictionCards() \{\
+            const grid = document.getElementById('breed-prediction-grid');\
+            grid.innerHTML = '';\
+\
+            Object.keys(dogBreeds).forEach(key => \{\
+                const b = dogBreeds[key];\
+                const card = document.createElement('div');\
+                card.className = `select-card p-3 rounded-2xl border-2 border-stone-200 bg-white text-center cursor-pointer flex flex-col items-center justify-center space-y-1.5 hover:border-yellow-300 transition shadow-sm`;\
+                card.onclick = () => selectPrediction(key, card);\
+                card.innerHTML = `\
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto flex items-center justify-center">\
+                        $\{b.svg\}\
+                    </div>\
+                    <div class="text-xs sm:text-sm font-bold text-pastelBrown-dark leading-tight">$\{b.name.split(' ')[0]\}</div>\
+                `;\
+                grid.appendChild(card);\
+            \});\
+        \}\
+\
+        function selectPrediction(breedKey, cardElement) \{\
+            document.querySelectorAll('#breed-prediction-grid .select-card').forEach(c => c.classList.remove('selected'));\
+            cardElement.classList.add('selected');\
+            state.predictedBreed = breedKey;\
+            \
+            const err = document.getElementById('prediction-error');\
+            if (err) err.classList.add('hidden');\
+        \}\
+\
+        function switchPage(fromId, toId) \{\
+            document.getElementById(fromId).classList.add('hidden');\
+            document.getElementById(toId).classList.remove('hidden');\
+            window.scrollTo(\{ top: 0, behavior: 'smooth' \});\
+        \}\
+\
+        function goToPage2() \{\
+            const name = document.getElementById('input-name').value.trim();\
+            const age = document.getElementById('input-age').value;\
+            const status = document.getElementById('input-status').value;\
+            const errorElem = document.getElementById('form-error');\
+\
+            if (!name || !age || !status) \{\
+                errorElem.classList.remove('hidden');\
+                return;\
+            \}\
+\
+            errorElem.classList.add('hidden');\
+            state.userInfo.name = name;\
+            state.userInfo.age = age;\
+            state.userInfo.status = status;\
+\
+            // Update user name displays\
+            document.querySelectorAll('.user-name-display').forEach(el => el.textContent = name);\
+\
+            switchPage('page-1', 'page-2');\
+        \}\
+\
+        function startQuiz() \{\
+            const err = document.getElementById('prediction-error');\
+            if (!state.predictedBreed) \{\
+                if (err) err.classList.remove('hidden');\
+                return;\
+            \}\
+            if (err) err.classList.add('hidden');\
+\
+            state.currentQuestionIndex = 0;\
+            state.userAnswers = new Array(questions.length).fill(null);\
+            // Reset scores\
+            Object.keys(state.scores).forEach(k => state.scores[k] = 0);\
+\
+            renderQuestion();\
+            switchPage('page-2', 'page-3');\
+        \}\
+\
+        function renderQuestion() \{\
+            const index = state.currentQuestionIndex;\
+            const qData = questions[index];\
+\
+            // Hide any active quiz error\
+            const quizErr = document.getElementById('quiz-error');\
+            if (quizErr) quizErr.classList.add('hidden');\
+\
+            document.getElementById('question-number').textContent = `\uc0\u3588 \u3635 \u3606 \u3634 \u3617 \u3607 \u3637 \u3656  $\{index + 1\} / $\{questions.length\}`;\
+            document.getElementById('q-badge').textContent = index + 1;\
+            document.getElementById('question-text').textContent = qData.q;\
+\
+            // Progress bar\
+            const percent = Math.round(((index + 1) / questions.length) * 100);\
+            document.getElementById('progress-bar').style.width = `$\{percent\}%`;\
+            document.getElementById('quiz-percent').textContent = `$\{percent\}%`;\
+\
+            // Prev Button state\
+            const prevBtn = document.getElementById('btn-prev-q');\
+            prevBtn.disabled = (index === 0);\
+\
+            // Next / Finish Button text\
+            const nextBtn = document.getElementById('btn-next-q');\
+            if (index === questions.length - 1) \{\
+                nextBtn.innerHTML = `<span>\uc0\u3611 \u3619 \u3632 \u3617 \u3623 \u3621 \u3612 \u3621 \u3621 \u3633 \u3614 \u3608 \u3660 </span> <i class="fa-solid fa-sparkles text-xs"></i>`;\
+                nextBtn.className = "px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-pastelBrown-dark font-bold text-sm shadow transition flex items-center gap-1.5 animate-pulse";\
+            \} else \{\
+                nextBtn.innerHTML = `<span>\uc0\u3586 \u3657 \u3629 \u3606 \u3633 \u3604 \u3652 \u3611 </span> <i class="fa-solid fa-chevron-right text-xs"></i>`;\
+                nextBtn.className = "px-5 py-2.5 rounded-xl bg-yellow-300 hover:bg-yellow-400 text-pastelBrown-dark font-bold text-sm shadow transition flex items-center gap-1.5";\
+            \}\
+\
+            // Options\
+            const container = document.getElementById('options-container');\
+            container.innerHTML = '';\
+\
+            qData.options.forEach((opt, optIndex) => \{\
+                const btn = document.createElement('button');\
+                btn.type = 'button';\
+                btn.className = `w-full text-left p-3.5 rounded-2xl border-2 border-stone-200 bg-white hover:bg-yellow-50 hover:border-yellow-300 transition flex items-center gap-3 text-xs sm:text-sm text-stone-700 font-medium active:scale-98 shadow-sm`;\
+                \
+                // Highlight if answered\
+                if (state.userAnswers[index] === optIndex) \{\
+                    btn.classList.add('border-yellow-400', 'bg-yellow-100', 'font-bold');\
+                \}\
+\
+                btn.onclick = () => selectOption(optIndex);\
+                btn.innerHTML = `\
+                    <span class="w-6 h-6 rounded-full $\{state.userAnswers[index] === optIndex ? 'bg-amber-400 text-white' : 'bg-yellow-200 text-pastelBrown-dark'\} flex items-center justify-center text-xs font-bold shrink-0">\
+                        $\{String.fromCharCode(65 + optIndex)\}\
+                    </span>\
+                    <span>$\{opt.text\}</span>\
+                `;\
+                container.appendChild(btn);\
+            \});\
+        \}\
+\
+        function selectOption(optionIndex) \{\
+            state.userAnswers[state.currentQuestionIndex] = optionIndex;\
+            \
+            const quizErr = document.getElementById('quiz-error');\
+            if (quizErr) quizErr.classList.add('hidden');\
+\
+            renderQuestion();\
+\
+            // Smooth auto-advance if not on the last question\
+            setTimeout(() => \{\
+                if (state.currentQuestionIndex < questions.length - 1) \{\
+                    state.currentQuestionIndex++;\
+                    renderQuestion();\
+                \}\
+            \}, 250);\
+        \}\
+\
+        function nextQuestion() \{\
+            const index = state.currentQuestionIndex;\
+            const quizErr = document.getElementById('quiz-error');\
+\
+            // 1. Verify current question is answered\
+            if (state.userAnswers[index] === null || state.userAnswers[index] === undefined) \{\
+                if (quizErr) \{\
+                    quizErr.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> \uc0\u3585 \u3619 \u3640 \u3603 \u3634 \u3648 \u3621 \u3639 \u3629 \u3585 \u3588 \u3635 \u3605 \u3629 \u3610 \u3626 \u3635 \u3627 \u3619 \u3633 \u3610 \u3588 \u3635 \u3606 \u3634 \u3617 \u3586 \u3657 \u3629 \u3607 \u3637 \u3656  $\{index + 1\} \u3585 \u3656 \u3629 \u3609 \u3652 \u3611 \u3605 \u3656 \u3629 \u3609 \u3632 \u3650 \u3630 \u3656 \u3591 ! \u55357 \u56382 `;\
+                    quizErr.classList.remove('hidden');\
+                \}\
+                return;\
+            \}\
+\
+            // 2. If not the last question, navigate to the next question\
+            if (index < questions.length - 1) \{\
+                state.currentQuestionIndex++;\
+                renderQuestion();\
+                return;\
+            \}\
+\
+            // 3. On the final question, verify ALL 15 questions have been answered\
+            const unansweredIdx = state.userAnswers.findIndex(ans => ans === null || ans === undefined);\
+            if (unansweredIdx !== -1) \{\
+                state.currentQuestionIndex = unansweredIdx;\
+                renderQuestion();\
+                if (quizErr) \{\
+                    quizErr.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> \uc0\u3588 \u3640 \u3603 \u3618 \u3633 \u3591 \u3652 \u3617 \u3656 \u3652 \u3604 \u3657 \u3648 \u3621 \u3639 \u3629 \u3585 \u3588 \u3635 \u3605 \u3629 \u3610 \u3586 \u3657 \u3629 \u3607 \u3637 \u3656  $\{unansweredIdx + 1\} \u3648 \u3621 \u3618 \u3609 \u3632 \u3650 \u3630 \u3656 \u3591 ! \u3605 \u3629 \u3610 \u3651 \u3627 \u3657 \u3588 \u3619 \u3610 \u3607 \u3633 \u3657 \u3591  15 \u3586 \u3657 \u3629 \u3585 \u3656 \u3629 \u3609 \u3609 \u3657 \u3634  \u55357 \u56382 `;\
+                    quizErr.classList.remove('hidden');\
+                \}\
+                return;\
+            \}\
+\
+            // All 15 questions answered, calculate results\
+            calculateResult();\
+        \}\
+\
+        function prevQuestion() \{\
+            if (state.currentQuestionIndex > 0) \{\
+                state.currentQuestionIndex--;\
+                renderQuestion();\
+            \}\
+        \}\
+\
+        function calculateResult() \{\
+            // Show loading page\
+            switchPage('page-3', 'page-loading');\
+\
+            // Reset scores\
+            Object.keys(state.scores).forEach(k => state.scores[k] = 0);\
+\
+            // Tally scores\
+            state.userAnswers.forEach((optIdx, qIdx) => \{\
+                const chosenBreed = questions[qIdx].options[optIdx].breed;\
+                if (state.scores[chosenBreed] !== undefined) \{\
+                    state.scores[chosenBreed] += 1;\
+                \}\
+            \});\
+\
+            // Find breed with highest score\
+            let maxScore = -1;\
+            let winningBreed = 'golden';\
+\
+            Object.keys(state.scores).forEach(k => \{\
+                if (state.scores[k] > maxScore) \{\
+                    maxScore = state.scores[k];\
+                    winningBreed = k;\
+                \}\
+            \});\
+\
+            state.finalBreedKey = winningBreed;\
+\
+            // Animate Loading Progress Bar & Tips\
+            const loaderBar = document.getElementById('loader-progress');\
+            const loadingTip = document.getElementById('loading-tip');\
+            const tips = [\
+                "\uc0\u3585 \u3635 \u3621 \u3633 \u3591 \u3604 \u3617 \u3609 \u3636 \u3626 \u3633 \u3618 \u3649 \u3621 \u3632 \u3626 \u3632 \u3626 \u3617 \u3588 \u3623 \u3634 \u3617 \u3629 \u3610 \u3629 \u3640 \u3656 \u3609 ...",\
+                "\uc0\u3585 \u3635 \u3621 \u3633 \u3591 \u3588 \u3635 \u3609 \u3623 \u3603 \u3626 \u3633 \u3604 \u3626 \u3656 \u3623 \u3609 \u3588 \u3623 \u3634 \u3617 \u3585 \u3619 \u3632 \u3604 \u3636 \u3585 \u3627 \u3634 \u3591 ...",\
+                "\uc0\u3585 \u3635 \u3621 \u3633 \u3591 \u3614 \u3633 \u3610 \u3627 \u3641 \u3615 \u3633 \u3591 \u3648 \u3626 \u3637 \u3618 \u3591 \u3627 \u3633 \u3623 \u3651 \u3592 \u3649 \u3626 \u3609 \u3609 \u3656 \u3634 \u3619 \u3633 \u3585 ...",\
+                "\uc0\u3606 \u3629 \u3604 \u3619 \u3627 \u3633 \u3626 \u3626 \u3634 \u3618 \u3614 \u3633 \u3609 \u3608 \u3640 \u3660 \u3588 \u3623 \u3634 \u3617 \u3619 \u3633 \u3585 \u3648 \u3619 \u3637 \u3618 \u3610 \u3619 \u3657 \u3629 \u3618 !"\
+            ];\
+\
+            let p = 0;\
+            let tipIdx = 0;\
+            const interval = setInterval(() => \{\
+                p += 25;\
+                loaderBar.style.width = `$\{p\}%`;\
+                if (tipIdx < tips.length) \{\
+                    loadingTip.textContent = `"$\{tips[tipIdx]\}"`;\
+                    tipIdx++;\
+                \}\
+\
+                if (p >= 100) \{\
+                    clearInterval(interval);\
+                    setTimeout(() => \{\
+                        displayResults();\
+                        switchPage('page-loading', 'page-4');\
+                        // Trigger celebratory confetti\
+                        try \{\
+                            confetti(\{\
+                                particleCount: 80,\
+                                spread: 70,\
+                                origin: \{ y: 0.6 \}\
+                            \});\
+                        \} catch (e) \{\
+                            // fallback if confetti fails\
+                        \}\
+                    \}, 400);\
+                \}\
+            \}, 500);\
+        \}\
+\
+        function displayResults() \{\
+            const b = dogBreeds[state.finalBreedKey];\
+            const predictedB = dogBreeds[state.predictedBreed];\
+\
+            document.getElementById('res-age').textContent = state.userInfo.age;\
+            document.getElementById('res-status').textContent = state.userInfo.status;\
+            document.getElementById('res-breed-title').textContent = `\uc0\u3588 \u3640 \u3603 \u3588 \u3639 \u3629  "$\{b.name\}"`;\
+            document.getElementById('res-breed-icon').innerHTML = b.svg;\
+            document.getElementById('res-breed-quote').textContent = `"$\{b.quote\}"`;\
+\
+            // Prediction Badge Comparison with Fluffy, Warm & Soft Tone\
+            const compareBadge = document.getElementById('prediction-compare-badge');\
+            const actualName = b.name.split(' ')[0];\
+            const predictedName = predictedB.name.split(' ')[0];\
+\
+            if (state.finalBreedKey === state.predictedBreed) \{\
+                compareBadge.innerHTML = `<i class="fa-solid fa-heart text-pink-400 mr-1.5 text-sm"></i>\uc0\u3591 \u3641 \u3657 \u3623 \u3623 ! \u3588 \u3640 \u3603 \u3619 \u3641 \u3657 \u3592 \u3633 \u3585 \u3649 \u3621 \u3632 \u3648 \u3586 \u3657 \u3634 \u3651 \u3592 \u3627 \u3633 \u3623 \u3651 \u3592 \u3605 \u3633 \u3623 \u3648 \u3629 \u3591 \u3604 \u3637 \u3607 \u3637 \u3656 \u3626 \u3640 \u3604 \u3648 \u3621 \u3618 \u3609 \u3632 \u3648 \u3609 \u3637 \u3656 \u3618  \u10024  \u3588 \u3640 \u3603 \u3607 \u3634 \u3618 \u3652 \u3623 \u3657 \u3623 \u3656 \u3634 \u3648 \u3611 \u3655 \u3609 \u3609 \u3657 \u3629 \u3591  <strong>"$\{predictedName\}"</strong> \u3649 \u3621 \u3657 \u3623 \u3612 \u3621 \u3629 \u3629 \u3585 \u3617 \u3634 \u3585 \u3655 \u3588 \u3639 \u3629  <strong>"$\{actualName\}"</strong> \u3605 \u3619 \u3591 \u3648 \u3611 \u3658 \u3632 \u3648 \u3621 \u3618 ! \u3609 \u3656 \u3634 \u3619 \u3633 \u3585  \u3629 \u3610 \u3629 \u3640 \u3656 \u3609  \u3609 \u3640 \u3656 \u3617 \u3615 \u3641 \u3626 \u3617 \u3585 \u3633 \u3610 \u3648 \u3611 \u3655 \u3609 \u3605 \u3633 \u3623 \u3588 \u3640 \u3603 \u3607 \u3637 \u3656 \u3626 \u3640 \u3604 \u3648 \u3621 \u3618 \u3609 \u3632 \u3650 \u3630 \u3656 \u3591  \u55356 \u57144 \u55357 \u56470 `;\
+                compareBadge.className = "inline-block text-xs sm:text-sm font-prompt px-4 py-2.5 bg-gradient-to-r from-pink-50 via-amber-50 to-yellow-50 rounded-2xl border-2 border-pink-200 text-pastelBrown-dark mt-1 shadow-sm font-medium leading-relaxed";\
+            \} else \{\
+                compareBadge.innerHTML = `<i class="fa-solid fa-sparkles text-amber-400 mr-1.5 text-sm"></i>\uc0\u3606 \u3638 \u3591 \u3605 \u3629 \u3609 \u3649 \u3619 \u3585 \u3588 \u3640 \u3603 \u3592 \u3632 \u3607 \u3634 \u3618 \u3623 \u3656 \u3634 \u3605 \u3633 \u3623 \u3648 \u3629 \u3591 \u3588 \u3639 \u3629 \u3609 \u3657 \u3629 \u3591  <strong>"$\{predictedName\}"</strong> \u3649 \u3605 \u3656 \u3614 \u3629 \u3652 \u3604 \u3657 \u3649 \u3629 \u3610 \u3604 \u3641 \u3627 \u3633 \u3623 \u3651 \u3592 \u3621 \u3638 \u3585 \u3654  \u3649 \u3621 \u3657 \u3623  \u3588 \u3640 \u3603 \u3617 \u3637 \u3648 \u3626 \u3609 \u3656 \u3627 \u3660 \u3588 \u3623 \u3634 \u3617 \u3609 \u3640 \u3656 \u3617 \u3615 \u3641 \u3651 \u3609 \u3649 \u3610 \u3610 \u3609 \u3657 \u3629 \u3591  <strong>"$\{actualName\}"</strong> \u3629 \u3618 \u3641 \u3656 \u3648 \u3605 \u3655 \u3617 \u3652 \u3611 \u3627 \u3617 \u3604 \u3648 \u3621 \u3618 ! \u3652 \u3617 \u3656 \u3623 \u3656 \u3634 \u3592 \u3632 \u3648 \u3611 \u3655 \u3609 \u3626 \u3634 \u3618 \u3614 \u3633 \u3609 \u3608 \u3640 \u3660 \u3652 \u3627 \u3609  \u3588 \u3640 \u3603 \u3585 \u3655 \u3609 \u3656 \u3634 \u3619 \u3633 \u3585 \u3649 \u3621 \u3632 \u3649 \u3626 \u3609 \u3614 \u3636 \u3648 \u3624 \u3625 \u3607 \u3637 \u3656 \u3626 \u3640 \u3604 \u3651 \u3609 \u3649 \u3610 \u3610 \u3586 \u3629 \u3591 \u3605 \u3633 \u3623 \u3648 \u3629 \u3591 \u3648 \u3626 \u3617 \u3629 \u3648 \u3621 \u3618 \u3609 \u3632 \u3650 \u3630 \u3656 \u3591  \u55356 \u57144 \u55357 \u56382 `;\
+                compareBadge.className = "inline-block text-xs sm:text-sm font-prompt px-4 py-2.5 bg-gradient-to-r from-amber-50 via-yellow-50 to-pink-50 rounded-2xl border-2 border-amber-200 text-pastelBrown-dark mt-1 shadow-sm font-medium leading-relaxed";\
+            \}\
+\
+            // Structured descriptions\
+            document.getElementById('res-relationship-style').textContent = b.relationshipStyle;\
+            document.getElementById('res-problem-handling').textContent = b.problemHandling;\
+            document.getElementById('res-pros').textContent = b.pros;\
+            document.getElementById('res-cons').textContent = b.cons;\
+\
+            // Compatibility Info\
+            document.getElementById('res-compat-dog').textContent = b.compatibleDog;\
+            document.getElementById('res-compat-cat').textContent = b.compatibleCat;\
+\
+            // Tailored Warm Summary with User Name\
+            const warmMsg = b.warmText.replace('\{name\}', state.userInfo.name);\
+            document.getElementById('res-warm-summary').textContent = `"$\{warmMsg\}"`;\
+        \}\
+\
+        function goToThankYouPage() \{\
+            // Pick a random warm message\
+            const randomMsg = warmQuotes[Math.floor(Math.random() * warmQuotes.length)];\
+            document.getElementById('random-warm-message').textContent = `"$\{randomMsg\}"`;\
+\
+            switchPage('page-4', 'page-5');\
+        \}\
+\
+        function restartApp() \{\
+            // Reset input values\
+            document.getElementById('user-form').reset();\
+            state.predictedBreed = '';\
+            state.currentQuestionIndex = 0;\
+            state.userAnswers = [];\
+            \
+            // Remove selection border in grid\
+            document.querySelectorAll('#breed-prediction-grid .select-card').forEach(c => c.classList.remove('selected'));\
+\
+            switchPage('page-5', 'page-1');\
+        \}\
+    </script>\
+</body>\
+</html>}
